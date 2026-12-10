@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1400px;height:880px;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--text)}
+.app{position:relative;width:1400px;height:880px;display:grid;grid-template-rows:64px 1fr 74px;}
+header{display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--head);border-bottom:var(--headline)}
+.logo{font:var(--logofont);letter-spacing:var(--logols);color:var(--logo);text-shadow:var(--logoglow);margin-right:auto}
+.logo small{font:600 10px var(--font);letter-spacing:2px;color:var(--dim);margin-left:8px;text-shadow:none}
+.tab{padding:7px 14px;border-radius:var(--r);font:600 12px var(--font);letter-spacing:1px;color:var(--dim);border:1px solid transparent}
+.tab.on{color:var(--text);background:var(--tabon);border-color:var(--line2);box-shadow:var(--tabglow)}
+.preset{display:flex;align-items:center;gap:8px;background:var(--well);border:1px solid var(--line2);border-radius:var(--r);padding:6px 10px;width:290px;font:600 13px var(--font)}
+.preset .cat{font-size:10px;color:var(--acc2);letter-spacing:1px}
+.preset .nm{margin-right:auto}
+.btn{font:600 11px var(--font);letter-spacing:1px;color:var(--dim);border:1px solid var(--line2);border-radius:var(--r);padding:6px 10px;background:var(--well)}
+.meter{width:90px;height:22px;border-radius:4px;background:var(--well);border:1px solid var(--line);position:relative;overflow:hidden}
+.meter i{position:absolute;left:3px;right:30px;height:6px;border-radius:2px;background:var(--meter)}
+main{display:grid;gap:10px;padding:10px;min-height:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--rp);box-shadow:var(--pshadow);position:relative;padding:10px 12px;min-width:0;min-height:0;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ph b{font:var(--hfont);letter-spacing:var(--hls);color:var(--htext)}
+.pw{width:14px;height:14px;border-radius:50%;border:2px solid var(--acc);box-shadow:var(--accglow)}
+.pw.off{border-color:var(--line2);box-shadow:none}
+.chip{font:600 10px var(--font);letter-spacing:.5px;color:var(--dim);border:1px solid var(--line2);border-radius:var(--r);padding:3px 7px;background:var(--well)}
+.chip.on{color:var(--text);border-color:var(--acc);background:var(--chipon)}
+.ml{margin-left:auto}
+.well{background:var(--well);border:1px solid var(--line);border-radius:calc(var(--r) + 2px);position:relative;overflow:hidden}
+.knobs{display:flex;justify-content:space-between;gap:4px}
+.k{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 9px var(--font);letter-spacing:.5px;color:var(--dim)}
+.k svg{display:block}
+.k .v{font:500 9px var(--mono);color:var(--acc2);opacity:var(--vals)}
+svg text{font-family:var(--mono)}
+.src{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--r);border:1px solid var(--line);background:var(--well);font:600 11px var(--font);color:var(--text)}
+.src i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.src span{margin-left:auto;font:500 10px var(--mono);color:var(--dim)}
+.keys{display:flex;height:100%;padding:6px 10px 8px 120px;gap:1px;position:relative}
+.keys div{flex:1;background:var(--key);border-radius:0 0 3px 3px}
+.keys div.d{background:var(--acc)}
+.bk{position:absolute;top:6px;height:58%;width:11px;background:var(--bkey);border-radius:0 0 2px 2px}
+.wheel{position:absolute;top:8px;width:18px;height:52px;border-radius:5px;background:var(--well);border:1px solid var(--line2)}
+.deco{position:absolute;pointer-events:none}
+.label{position:absolute;right:16px;bottom:84px;font:700 13px var(--font);letter-spacing:3px;color:var(--acc);opacity:.0}
+</style>
+</head><body>
+<div class="app" id="app"></div>
+<script>
+const D = +(new URLSearchParams(location.search).get('d') || 1);
+const T = {
+ 1:{ /* CROMO Y2K refinado */
+  '--font':'"Avenir Next","Helvetica Neue",sans-serif','--mono':'"SF Mono",Menlo,monospace',
+  '--bg':'radial-gradient(1200px 500px at 50% -10%, #1b2c66 0%, #070b1c 55%, #03050d 100%)',
+  '--head':'linear-gradient(180deg,#22305e 0%,#0c1430 60%,#070c20 100%)','--headline':'1px solid #3d6bd8',
+  '--logofont':'italic 900 30px "Avenir Next",sans-serif','--logols':'1px','--logo':'#eaf4ff',
+  '--logoglow':'0 1px 0 #fff, 0 2px 0 #7aa0d8, 0 3px 0 #3a5a9a, 0 0 18px #3d8bff99',
+  '--text':'#e8f1ff','--dim':'#8ea4cf','--acc':'#1fd2ff','--acc2':'#ff4f93','--accglow':'0 0 8px #1fd2ffaa',
+  '--panel':'linear-gradient(180deg,#121d3c 0%,#080e22 100%)','--line':'#24396e','--line2':'#3a5aa6',
+  '--pshadow':'inset 0 1px 0 #ffffff22, 0 6px 18px #0008','--well':'#050a18','--r':'6px','--rp':'10px',
+  '--hfont':'italic 900 15px "Avenir Next",sans-serif','--hls':'.5px','--htext':'#f2f7ff',
+  '--tabon':'linear-gradient(180deg,#3567d8,#163070)','--tabglow':'0 0 12px #2d7bff88, inset 0 1px 0 #ffffff55',
+  '--chipon':'#0f2a55','--meter':'linear-gradient(90deg,#1fd2ff,#7cff6b,#ffd23d)','--key':'linear-gradient(180deg,#dfe8f7,#fff)','--bkey':'#0b1224',
+  '--vals':'1', knobFace:'#1a2340', knobRing:'#0a1022', trackOff:'#1d2b52', arcA:'#1fd2ff', arcB:'#ff4f93', glow:true, wave:'#1fd2ff', env:'#ff4f93'},
+ 2:{ /* ESTUDIO LIMPIO */
+  '--font':'"Inter","Helvetica Neue",sans-serif','--mono':'"SF Mono",Menlo,monospace',
+  '--bg':'#16171b','--head':'#1c1d22','--headline':'1px solid #2a2c33',
+  '--logofont':'800 22px "Helvetica Neue",sans-serif','--logols':'3px','--logo':'#f2f2f4','--logoglow':'none',
+  '--text':'#e9e9ee','--dim':'#8b8d98','--acc':'#7b8cff','--acc2':'#ff9f5a','--accglow':'none',
+  '--panel':'#1f2026','--line':'#2a2c33','--line2':'#373a44','--pshadow':'none','--well':'#17181c','--r':'4px','--rp':'8px',
+  '--hfont':'700 11px "Helvetica Neue",sans-serif','--hls':'2px','--htext':'#b9bbc6',
+  '--tabon':'#2b2d36','--tabglow':'none','--chipon':'#2a2f55','--meter':'#7b8cff','--key':'#e7e7ea','--bkey':'#16171b',
+  '--vals':'1', knobFace:'#2a2c34', knobRing:'#2a2c34', trackOff:'#30323b', arcA:'#7b8cff', arcB:'#ff9f5a', glow:false, wave:'#7b8cff', env:'#ff9f5a'},
+ 3:{ /* NEÓN MALECÓN */
+  '--font':'"Futura","Avenir Next",sans-serif','--mono':'"SF Mono",Menlo,monospace',
+  '--bg':'linear-gradient(180deg,#1a0630 0%,#0d0420 45%,#05020c 100%)',
+  '--head':'linear-gradient(90deg,#3a0a4a,#1a0733 40%,#0a1a3a)','--headline':'2px solid #ff3dbb',
+  '--logofont':'700 28px "Futura",sans-serif','--logols':'4px','--logo':'#fff1fb',
+  '--logoglow':'0 0 6px #ff3dbb, 0 0 18px #ff3dbb, 0 0 34px #ff7a3d',
+  '--text':'#fdf1ff','--dim':'#b48fc9','--acc':'#2ef2ff','--acc2':'#ff3dbb','--accglow':'0 0 10px #2ef2ff',
+  '--panel':'linear-gradient(180deg,#1f0a35ee,#0c0420ee)','--line':'#4a1d6b','--line2':'#7a2fa3',
+  '--pshadow':'0 0 0 1px #ff3dbb22, 0 0 24px #ff3dbb18','--well':'#0a0316','--r':'14px','--rp':'16px',
+  '--hfont':'700 14px "Futura",sans-serif','--hls':'3px','--htext':'#ffd6f3',
+  '--tabon':'linear-gradient(90deg,#ff3dbb,#ff7a3d)','--tabglow':'0 0 16px #ff3dbb99','--chipon':'#3a0f55',
+  '--meter':'linear-gradient(90deg,#2ef2ff,#ff3dbb)','--key':'linear-gradient(180deg,#f3e6ff,#fff)','--bkey':'#14061f',
+  '--vals':'.9', knobFace:'#24103a', knobRing:'#12061f', trackOff:'#3a1a55', arcA:'#2ef2ff', arcB:'#ff3dbb', glow:true, wave:'#2ef2ff', env:'#ff3dbb'}
+}[D];
+for (const k in T) if (k.startsWith('--')) document.documentElement.style.setProperty(k, T[k]);
+
+function knob(label, v, size=40, color=T.arcA, val='', mod=0){
+  const r=size/2-4, c=size/2, a0=-135, a1=135, ang=a0+(a1-a0)*v;
+  const p=(a)=>{const t=(a-90)*Math.PI/180;return [c+r*Math.cos(t), c+r*Math.sin(t)]};
+  const arc=(from,to,rr)=>{const t1=(from-90)*Math.PI/180,t2=(to-90)*Math.PI/180;const L=(to-from)>180?1:0;
+    return `M${c+rr*Math.cos(t1)} ${c+rr*Math.sin(t1)} A${rr} ${rr} 0 ${L} 1 ${c+rr*Math.cos(t2)} ${c+rr*Math.sin(t2)}`};
+  const f=T.glow?`filter="drop-shadow(0 0 3px ${color})"`:'';
+  const ind=p(ang);
+  const modArc= mod? `<path d="${arc(ang, Math.min(a1, ang+(a1-a0)*mod), r+3.5)}" stroke="${T.arcB}" stroke-width="2" fill="none" stroke-linecap="round"/>`:'';
+  return `<div class="k"><svg width="${size}" height="${size}">
+    <path d="${arc(a0,a1,r)}" stroke="${T.trackOff}" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="${arc(a0,ang,r)}" stroke="${color}" stroke-width="3" fill="none" stroke-linecap="round" ${f}/>
+    ${modArc}
+    <circle cx="${c}" cy="${c}" r="${r-5}" fill="${T.knobFace}" stroke="${T.knobRing}" stroke-width="1"/>
+    <line x1="${c}" y1="${c}" x2="${c+(ind[0]-c)*.62}" y2="${c+(ind[1]-c)*.62}" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </svg>${label}${val?`<span class="v">${val}</span>`:''}</div>`;
+}
+function wt(w,h,col,layers=10){
+  let s=`<svg width="${w}" height="${h}">`;
+  for(let L=layers-1;L>=0;L--){
+    const ox=L*w*0.028, oy=-L*h*0.045+h*0.3, sk=L/layers;
+    let d='';for(let x=0;x<=60;x++){const t=x/60;const y=Math.sin(t*Math.PI*2)*(1-sk)+Math.sign(Math.sin(t*Math.PI*2))*sk*0.9;
+      d+=(x?'L':'M')+(ox+t*w*0.7)+' '+(h*0.55+oy-y*h*0.22);}
+    const front=L===3;
+    s+=`<path d="${d}" stroke="${col}" stroke-opacity="${front?1:0.18+0.03*(layers-L)}" stroke-width="${front?2.2:1}" fill="none" ${front&&T.glow?`filter="drop-shadow(0 0 4px ${col})"`:''}/>`;
+  }
+  return s+'</svg>';
+}
+function filt(w,h){
+  let d='';for(let x=0;x<=80;x++){const t=x/80;const f=Math.pow(10,t*3)*20;const fc=900;const q=1.6;
+    const g=1/Math.sqrt(Math.pow(1-Math.pow(f/fc,2),2)+Math.pow(f/fc/q,2));const db=20*Math.log10(Math.pow(g,2));
+    d+=(x?'L':'M')+(t*w)+' '+(h*0.35-Math.max(-40,Math.min(12,db))*h/60);}
+  return `<svg width="${w}" height="${h}"><path d="${d} L${w} ${h} L0 ${h}Z" fill="${T.wave}" fill-opacity=".15"/><path d="${d}" stroke="${T.wave}" stroke-width="2" fill="none" ${T.glow?`filter="drop-shadow(0 0 4px ${T.wave})"`:''}/></svg>`;
+}
+function envSvg(w,h){
+  const pts=[[0,h-6],[w*0.05,8],[w*0.3,h*0.4],[w*0.75,h*0.4],[w,h-6]];
+  const d=`M${pts[0]} L${pts[1]} Q${w*0.12} ${h*0.38} ${pts[2]} L${pts[3]} Q${w*0.85} ${h-6} ${pts[4]}`;
+  return `<svg width="${w}" height="${h}"><path d="${d} L0 ${h}Z" fill="${T.env}" fill-opacity=".14"/><path d="${d}" stroke="${T.env}" stroke-width="2" fill="none" ${T.glow?`filter="drop-shadow(0 0 4px ${T.env})"`:''}/>${pts.slice(1,4).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${T.knobFace}" stroke="${T.env}" stroke-width="2"/>`).join('')}</svg>`;
+}
+function lfoSvg(w,h){
+  let d='';for(let x=0;x<=80;x++){const t=x/80;d+=(x?'L':'M')+(t*w)+' '+(h/2-Math.sin(t*Math.PI*4)*h*0.38);}
+  return `<svg width="${w}" height="${h}"><path d="${d}" stroke="${T.env}" stroke-width="2" fill="none" ${T.glow?`filter="drop-shadow(0 0 4px ${T.env})"`:''}/></svg>`;
+}
+function steps(n=16, hits=[0,3,4,6,8,11,12,14], cur=6){
+  return `<div style="display:flex;gap:4px">${Array.from({length:n},(_,i)=>`<div style="flex:1;height:14px;border-radius:3px;background:${i===cur?T.arcB:(hits.includes(i)?T.arcA:T.trackOff)};opacity:${i===cur||hits.includes(i)?1:.6}"></div>`).join('')}</div>`;
+}
+const oscKnobs=(on)=>[['POS',.35],['NIVEL',.75],['TONO',.5],['FINO',.5],['UNISON',.4],['DETUNE',.3]].map(([l,v],i)=>knob(l,v,D===1?42:34,on?T.arcA:T.trackOff,'',i===0&&on?.25:0)).join('');
+function osc(n,name,on,w){
+  return `<div class="panel"><div class="ph"><span class="pw ${on?'':'off'}"></span><b>OSC ${n}</b><span class="chip ml">${name} ▾</span><span class="chip">EDITAR</span><span class="chip">→ F1</span></div>
+   <div style="display:flex;gap:12px;align-items:stretch"><div class="well" style="width:${w}px;height:150px">${wt(w,150,on?T.wave:T.trackOff)}</div><div class="knobs" style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;align-content:center">${oscKnobs(on)}</div></div></div>`;
+}
+const header = (tabs)=>`<header><div class="logo">REGGAELUX<small>PERREO LABS</small></div>
+ ${tabs.map((t,i)=>`<span class="tab ${i===0?'on':''}">${t}</span>`).join('')}
+ <span class="btn">◀</span><div class="preset"><span class="cat">808 Y BAJOS</span><span class="nm">808 GLIDE MEDELLÍN</span>▾</div><span class="btn">▶</span><span class="btn">GUARDAR</span>
+ <div class="meter"><i style="top:3px"></i><i style="top:12px;right:38px"></i></div></header>`;
+const keyboard = ()=>{let s='<div class="panel" style="padding:0;border-radius:0;border-left:0;border-right:0;border-bottom:0"><div class="wheel" style="left:22px"></div><div class="wheel" style="left:56px"></div><div class="keys">';
+  for(let i=0;i<52;i++) s+=`<div class="${[23,25,27].includes(i)?'d':''}"></div>`; s+='</div>';
+  const wk=(1400-130)/52; for(let i=0;i<52;i++){const m=i%7; if([0,1,3,4,5].includes(m)) s+=`<div class="bk" style="left:${120+(i+1)*wk-5.5}px"></div>`;} return s+'</div>'; };
+const macros = (dir)=>[['BRILLO',.55],['ESPACIO',.3],['SUCIO',.2],['MOVIMIENTO',.7]].map(([l,v])=>knob(l,v,dir?44:38,T.arcB)).join('');
+const srcList = ['ENV 2|#ff9f5a|2','ENV 3|#ff9f5a|1','LFO 1|#7b8cff|3','LFO 2|#7b8cff|0','NOTA|#5ad1a0|0','VELOCIDAD|#5ad1a0|1','ALEATORIO|#5ad1a0|0','MOD WHEEL|#5ad1a0|1'];
+
+let H='';
+if (D===1){
+  H = header(['SINTE','EFECTOS','MATRIZ','AJUSTES']) + `
+  <main style="grid-template-columns:600px minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr 1fr 1fr 96px">
+   <div style="grid-row:1/4;display:grid;grid-template-rows:repeat(3,1fr);gap:10px">${osc(1,'SUB 808',1,290)}${osc(2,'BÁSICO',1,290)}${osc(3,'BÁSICO',0,290)}</div>
+   <div class="panel" style="grid-row:1/3"><div class="ph"><span class="pw"></span><b>FILTRO 1</b><span class="chip ml on">LADDER LP24 ▾</span><span class="chip">F2 ▸</span></div>
+     <div class="well" style="height:170px">${filt(390,170)}</div><div class="knobs" style="margin-top:12px">${knob('CUTOFF',.62,52,T.arcA,'1.2k',.2)}${knob('RES',.3,52)}${knob('DRIVE',.2,52)}${knob('MIX',1,52)}${knob('KEY',.4,52)}</div></div>
+   <div class="panel"><div class="ph"><span class="chip on">ENV 1</span><span class="chip">ENV 2</span><span class="chip">ENV 3</span><span class="chip ml">= AMP</span></div>
+     <div class="well" style="height:84px">${envSvg(390,84)}</div><div class="knobs" style="margin-top:8px">${['A','D','S','R'].map((l,i)=>knob(l,[.05,.4,.6,.3][i],38,T.arcB)).join('')}</div></div>
+   <div class="panel"><div class="ph"><span class="chip on">LFO 1</span><span class="chip">LFO 2</span><span class="chip">LFO 3</span><span class="chip ml">1/8 ▾</span></div>
+     <div class="well" style="height:84px">${lfoSvg(390,84)}</div><div class="knobs" style="margin-top:8px">${knob('RATE',.5,38,T.arcB)}${knob('SMOOTH',0,38,T.arcB)}${knob('DELAY',0,38,T.arcB)}${knob('FASE',0,38,T.arcB)}</div></div>
+   <div class="panel" style="grid-column:2/4;grid-row:3"><div class="ph"><span class="pw"></span><b>ARPEGIADOR</b><span class="chip ml on">ARRIBA-ABAJO</span><span class="chip">1/16</span><span class="chip">DEMBOW</span><span class="chip">LATCH</span></div>
+     <div style="display:flex;gap:16px;align-items:center"><div class="knobs" style="width:220px">${knob('OCT',.33,40,T.arcB)}${knob('GATE',.5,40,T.arcB)}${knob('SWING',.1,40,T.arcB)}</div><div style="flex:1">${steps()}</div></div></div>
+   <div class="panel" style="grid-column:1/4;display:flex;align-items:center;gap:22px"><div class="knobs" style="width:360px">${macros(1)}</div>
+     <div style="flex:1;display:flex;gap:8px;flex-wrap:wrap">${['NOTA','VELOCIDAD','ALEATORIO','PRESIÓN','MOD WHEEL'].map(s=>`<span class="chip" style="padding:9px 14px;font-size:12px">${s}</span>`).join('')}</div>
+     <div class="knobs" style="width:150px">${knob('VOCES',.1,40)}${knob('GLIDE',.3,40)}</div></div>
+  </main>` + keyboard();
+}
+if (D===2){
+  H = header(['SINTE','EFECTOS','MATRIZ','AJUSTES']) + `
+  <main style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 250px;grid-template-rows:1.15fr 1fr 70px">
+   <div class="panel" style="grid-column:1;grid-row:1/3;display:flex;flex-direction:column;gap:10px">
+     <div class="ph"><b>OSCILADORES</b><span class="chip ml on">OSC 1</span><span class="chip on">OSC 2</span><span class="chip">OSC 3</span><span class="chip">SAMPLER</span></div>
+     <div class="well" style="height:330px">${wt(560,330,T.wave,16)}<div style="position:absolute;left:12px;top:10px;font:600 11px var(--font);color:var(--dim)">SUB 808 · FRAME 12/32</div><div style="position:absolute;right:10px;top:8px" class="chip">EDITAR TABLA</div></div>
+     <div class="knobs">${knob('POSICIÓN',.35,46,T.arcA,'35%',.25)}${knob('NIVEL',.75,46,T.arcA,'-3 dB')}${knob('PAN',.5,46,T.arcA,'C')}${knob('TONO',.5,46,T.arcA,'0 st')}${knob('FINO',.5,46,T.arcA,'0 ct')}${knob('UNISON',.4,46,T.arcA,'4')}${knob('DETUNE',.3,46,T.arcA,'18%')}${knob('SPREAD',.8,46,T.arcA,'80%')}</div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['OSC 2','BÁSICO · SIERRA',1],['OSC 3','apagado',0]].map(([a,b,on])=>`<div class="well" style="padding:8px 10px;display:flex;align-items:center;gap:8px"><span class="pw ${on?'':'off'}"></span><b style="font:700 11px var(--font)">${a}</b><span style="font-size:11px;color:var(--dim)">${b}</span><span class="ml" style="font:500 10px var(--mono);color:var(--dim)">→ F1</span></div>`).join('')}</div>
+   </div>
+   <div class="panel" style="grid-column:2;grid-row:1"><div class="ph"><span class="pw"></span><b>FILTRO 1</b><span class="chip ml on">LADDER LP24</span><span class="chip">FILTRO 2</span><span class="chip">PARALELO</span></div>
+     <div class="well" style="height:170px">${filt(500,170)}</div><div class="knobs" style="margin-top:12px">${knob('CUTOFF',.62,46,T.arcA,'1.2 kHz',.2)}${knob('RES',.3,46,T.arcA,'30%')}${knob('DRIVE',.2,46,T.arcA,'20%')}${knob('MIX',1,46,T.arcA,'100%')}${knob('KEYTRACK',.4,46,T.arcA,'40%')}</div></div>
+   <div class="panel" style="grid-column:3;grid-row:1/3"><div class="ph"><b>MODULACIÓN</b><span class="ml" style="font-size:10px;color:var(--dim)">arrastra →</span></div>
+     <div style="display:flex;flex-direction:column;gap:6px">${srcList.map(s=>{const [n,c,k]=s.split('|');return `<div class="src" style="--c:${c}"><i></i>${n}<span>${k>0?k+' dest.':''}</span></div>`}).join('')}</div>
+     <div class="ph" style="margin-top:14px"><b>MACROS</b></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 6px">${macros(0)}</div></div>
+   <div class="panel" style="grid-column:2;grid-row:2"><div class="ph"><span class="chip on">ENV 1 · AMP</span><span class="chip">ENV 2</span><span class="chip">ENV 3</span><span class="chip">LFO 1</span><span class="chip">LFO 2</span><span class="chip">LFO 3</span></div>
+     <div style="display:flex;gap:12px"><div class="well" style="width:270px;height:150px">${envSvg(270,150)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;flex:1">${['ATTACK','DECAY','SUSTAIN','RELEASE'].map((l,i)=>knob(l,[.05,.4,.6,.3][i],38,T.arcB,['1 ms','420 ms','60%','300 ms'][i])).join('')}</div></div></div>
+   <div class="panel" style="grid-column:1/4;display:flex;align-items:center;gap:16px"><span class="pw"></span><b style="font:var(--hfont);letter-spacing:var(--hls);color:var(--htext)">ARP</b><span class="chip on">ARRIBA-ABAJO</span><span class="chip">1/16</span><span class="chip">DEMBOW</span><span class="chip">2 OCT</span><span class="chip">GATE 50%</span><div style="flex:1">${steps()}</div><span class="chip">VOCES 1</span><span class="chip">GLIDE 120 ms</span></div>
+  </main>` + keyboard();
+}
+if (D===3){
+  H = header(['SINTE','EFECTOS','MATRIZ','AJUSTES']) + `
+  <svg class="deco" style="left:0;top:64px;opacity:.5" width="1400" height="742"><defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb13d"/><stop offset=".6" stop-color="#ff3dbb"/><stop offset="1" stop-color="#7a2fa3" stop-opacity="0"/></linearGradient></defs>
+   <circle cx="700" cy="760" r="300" fill="url(#sun)" opacity=".35"/>
+   ${Array.from({length:10},(_,i)=>`<line x1="0" x2="1400" y1="${600+i*i*2.2}" y2="${600+i*i*2.2}" stroke="#ff3dbb" stroke-opacity=".18"/>`).join('')}
+  </svg>
+  <main style="grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr 110px;position:relative">
+   <div class="panel" style="grid-row:1/3;display:flex;flex-direction:column;gap:10px">
+    <div class="ph"><span class="chip on">OSC 1</span><span class="chip">OSC 2</span><span class="chip">OSC 3</span><span class="chip">SAMPLER</span><span class="chip ml">SUB 808 ▾</span><span class="chip">EDITAR</span></div>
+    <div class="well" style="flex:1">${wt(740,330,T.wave,18)}</div>
+    <div class="knobs">${knob('POSICIÓN',.35,56,T.arcA,'',.25)}${knob('NIVEL',.75,56)}${knob('TONO',.5,56)}${knob('FINO',.5,56)}${knob('UNISON',.4,56)}${knob('DETUNE',.3,56)}${knob('SPREAD',.8,56)}</div>
+   </div>
+   <div class="panel"><div class="ph"><span class="pw"></span><b>FILTRO</b><span class="chip ml on">LADDER LP24</span><span class="chip">F2</span></div>
+    <div class="well" style="height:130px">${filt(560,130)}</div><div class="knobs" style="margin-top:10px">${knob('CUTOFF',.62,48,T.arcA,'',.2)}${knob('RES',.3,48)}${knob('DRIVE',.2,48)}${knob('MIX',1,48)}</div></div>
+   <div class="panel"><div class="ph"><span class="chip on">ENV</span><span class="chip">LFO</span><span class="chip ml on">ARP</span></div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="well" style="width:270px;height:120px">${envSvg(270,120)}</div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip on">ARRIBA-ABAJO</span><span class="chip">1/16</span><span class="chip">DEMBOW</span></div>${steps()}<div class="knobs">${knob('OCT',.33,38,T.arcB)}${knob('GATE',.5,38,T.arcB)}${knob('SWING',.1,38,T.arcB)}</div></div></div></div>
+   <div class="panel" style="grid-column:1/3;display:flex;align-items:center;gap:30px;justify-content:center">${[['BRILLO',.55],['ESPACIO',.3],['SUCIO',.2],['MOVIMIENTO',.7]].map(([l,v])=>knob(l,v,66,T.arcB)).join('')}
+    <div style="width:1px;height:70px;background:var(--line2)"></div>${['NOTA','VELOCIDAD','ALEATORIO','MOD WHEEL'].map(s=>`<span class="chip" style="padding:10px 16px;font-size:12px">${s}</span>`).join('')}</div>
+  </main>` + keyboard();
+}
+document.getElementById('app').innerHTML = H;
+</script></body></html>
