@@ -173,7 +173,7 @@ struct WavetableBank
     WavetableBank()
     {
         constexpr float pi = juce::MathConstants<float>::pi, twoPi = juce::MathConstants<float>::twoPi;
-        constexpr int F = 32;
+        static constexpr int F = 32;   // static: MSVC no captura constexpr locales sin [ ]
         auto add = [this] (const char* n, std::function<void (float, Spectrum&)> g)
         {
             tables.push_back (buildTable (juce::String::fromUTF8 (n), F, g));
