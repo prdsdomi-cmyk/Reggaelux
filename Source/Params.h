@@ -24,9 +24,10 @@ inline juce::StringArray wavetableNames()
                  "CUERDAS", "PIANO", "STEEL DRUM", "KALIMBA", "METALES", "CORO", "ÓRGANO", "ACORDEÓN",
                  "GUITARRA", "CAJA DE MÚSICA", "SIERRA ANALÓGICA", "CHIP 8 BIT",
                  "VOZ A-E-I-O-U", "VOZ FEMENINA", "CUATRO BORICUA", "NYLON", "TRES", "RHODES", "BRASS STAB", "SAXO",
-                 "PIANO DE COLA", "ARPA", "PIZZICATO", "MARIMBA", "CAÑA", "CORO AAH", "VOZ GRAVE", "GRITO" });
+                 "PIANO DE COLA", "ARPA", "PIZZICATO", "MARIMBA", "CAÑA", "CORO AAH", "VOZ GRAVE", "GRITO",
+                 "REQUINTO", "TROMPETA", "TUBA" });
 }
-constexpr int customTableIndex = 12, numWavetableChoices = 41, numFactoryTables = numWavetableChoices - 1;
+constexpr int customTableIndex = 12, numWavetableChoices = 44, numFactoryTables = numWavetableChoices - 1;
 // índice de la elección del parámetro → índice en el banco de tablas de fábrica
 constexpr int bankIndexForChoice (int choice) { return choice < customTableIndex ? choice : choice - 1; }
 constexpr int choiceForBankIndex (int bank) { return bank < customTableIndex ? bank : bank + 1; }
@@ -49,6 +50,8 @@ enum FactorySample
     S_SIRENA, S_BOCINA, S_LASER, S_SUBIDA, S_BAJADA, S_IMPACTO, S_REVERSO, S_SCRATCH, S_SILBATO, S_RADIO,
     // TEXTURAS
     S_VINILO, S_CINTA, S_LLUVIA, S_OLAS, S_VIENTO,
+    // MEXA (añadidos al final: no cambian los índices guardados)
+    S_REQUINTO, S_DOCE, S_TOLOLOCHE, S_TUBA, S_TROMPETA, S_ACORDEON, S_GUIRO,
     numFactorySamples
 };
 
@@ -73,7 +76,9 @@ inline const SampleInfo* sampleInfo()
         { "FX", "SIRENA" }, { "FX", "BOCINA" }, { "FX", "LÁSER" }, { "FX", "SUBIDA" }, { "FX", "BAJADA" },
         { "FX", "IMPACTO" }, { "FX", "PLATILLO REVERSO" }, { "FX", "SCRATCH" }, { "FX", "SILBATO" }, { "FX", "RADIO" },
         { "TEXTURAS", "VINILO" }, { "TEXTURAS", "CINTA" }, { "TEXTURAS", "LLUVIA" }, { "TEXTURAS", "OLAS" },
-        { "TEXTURAS", "VIENTO" } };
+        { "TEXTURAS", "VIENTO" },
+        { "MEXA", "REQUINTO" }, { "MEXA", "DOCE CUERDAS" }, { "MEXA", "TOLOLOCHE" }, { "MEXA", "TUBA" },
+        { "MEXA", "TROMPETA MARIACHI" }, { "MEXA", "ACORDEÓN NORTEÑO" }, { "MEXA", "GÜIRO" } };
     return info;
 }
 constexpr int firstFactorySampleChoice = 3;   // 0 ruido blanco, 1 ruido rosa, 2 archivo

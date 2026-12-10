@@ -26,7 +26,8 @@ constexpr float SIN = 0.0f, TRI = 0.333f, SAW = 0.667f, SQR = 1.0f;
 enum { BASICO = 0, PWM, VOCAL, MARIMBA, GLASS, SUB808, FMORG, FMMET, SYNC, FOLD, DIGI, FLAUTA,
        CUERDAS = tCuerdas, PIANO, STEEL, KALIMBA, METALES, CORO, ORGANO, ACORDEON, GUITARRA, CAJA, SIERRA, CHIP,
        VOZAEIOU, VOZFEM, CUATROWT, NYLONWT, TRESWT, RHODESWT, BRASSWT, SAXOWT,
-       PIANOWT, ARPAWT, PIZZWT, MARIMBAWT, CANAWT, COROWT, VOZGRAVE, GRITOWT };
+       PIANOWT, ARPAWT, PIZZWT, MARIMBAWT, CANAWT, COROWT, VOZGRAVE, GRITOWT,
+       REQUINTOWT, TROMPETAWT, TUBAWT };
 // filtros
 enum { LP24 = 0, LP12, SLP12, SLP24, HP, BP, NOTCH, COMB };
 // rutas
@@ -187,6 +188,7 @@ const char* const CCHOP  = "CHOPS VOCALES";
 const char* const CLAT   = "PERCUSIÓN LATINA";
 const char* const CINST  = "INSTRUMENTOS LATINOS";
 const char* const CTEX   = "TEXTURAS Y LO-FI";
+const char* const CMEXA  = "REGGAETÓN MEXA";
 
 std::vector<FactoryPreset> buildBank()
 {
@@ -1211,7 +1213,7 @@ std::vector<FactoryPreset> buildBank()
          .amp (0.08f, 1.0f, 1.0f, 0.5f).rev (0.3f, 0.6f).dly (D_8D, 0.15f, 0.3f);
     });
     add (CCHOP, "SUSPIRO ATMOSFÉRICO", [] (P& p) {
-        p.off (1).sample (S_SUSPIRO, 1.0f, F1, false).f1 (LP24, 8000, 0.1f).amp (0.05f, 1.2f, 0.0f, 0.8f).rev (0.55f, 0.9f).dly (D_4, 0.2f, 0.5f);
+        p.off (1).sample (S_SUSPIRO, 1.0f, F1, true, false, 12.0f).f1 (LP24, 8000, 0.1f).amp (0.05f, 1.2f, 0.0f, 0.8f).rev (0.55f, 0.9f).dly (D_4, 0.2f, 0.5f);
     });
     // la voz como oscilador: chop + sierra suave detrás
     add (CCHOP, "VOZ + SINTE HÍBRIDO", [] (P& p) {
@@ -1294,11 +1296,11 @@ std::vector<FactoryPreset> buildBank()
     // =====================================================================================
     // TEXTURAS Y LO-FI — fondos en loop y capas híbridas
     // =====================================================================================
-    add (CTEX, "VINILO", [] (P& p) { p.off (1).sample (S_VINILO, 1.0f, DIRECTO, false, true).amp (0.05f, 0.5f, 1.0f, 0.5f).noStd(); });
-    add (CTEX, "CINTA", [] (P& p) { p.off (1).sample (S_CINTA, 0.6f, DIRECTO, false, true).amp (0.1f, 0.5f, 1.0f, 0.6f).noStd(); });
-    add (CTEX, "LLUVIA", [] (P& p) { p.off (1).sample (S_LLUVIA, 0.8f, DIRECTO, false, true).amp (0.3f, 0.5f, 1.0f, 1.0f).noStd(); });
-    add (CTEX, "OLAS DE PLAYA", [] (P& p) { p.off (1).sample (S_OLAS, 0.85f, DIRECTO, false, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
-    add (CTEX, "VIENTO", [] (P& p) { p.off (1).sample (S_VIENTO, 0.8f, DIRECTO, false, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
+    add (CTEX, "VINILO", [] (P& p) { p.off (1).sample (S_VINILO, 1.0f, DIRECTO, true, true).amp (0.05f, 0.5f, 1.0f, 0.5f).noStd(); });
+    add (CTEX, "CINTA", [] (P& p) { p.off (1).sample (S_CINTA, 0.6f, DIRECTO, true, true).amp (0.1f, 0.5f, 1.0f, 0.6f).noStd(); });
+    add (CTEX, "LLUVIA", [] (P& p) { p.off (1).sample (S_LLUVIA, 0.8f, DIRECTO, true, true).amp (0.3f, 0.5f, 1.0f, 1.0f).noStd(); });
+    add (CTEX, "OLAS DE PLAYA", [] (P& p) { p.off (1).sample (S_OLAS, 0.85f, DIRECTO, true, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
+    add (CTEX, "VIENTO", [] (P& p) { p.off (1).sample (S_VIENTO, 0.8f, DIRECTO, true, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
     add (CTEX, "PAD PLAYA AL ATARDECER", [] (P& p) {
         p.osc (1, CUERDAS, 0.35f, 0.45f).uni (1, 6, 0.3f, 0.9f).osc (2, CORO, 0.5f, 0.25f).sample (S_OLAS, 0.35f, DIRECTO, false, true)
          .f1 (LP24, 2500, 0.15f).amp (0.8f, 1.0f, 1.0f, 2.0f).lfo (1, L_SMOOTH, 0.15f, 0.6f).m (sLfo1, "f1_cut", 0.1f)
@@ -1482,6 +1484,99 @@ std::vector<FactoryPreset> buildBank()
          .amp (0.002f, 2.5f, 0.25f, 1.0f).rev (0.4f, 0.75f).dly (D_4, 0.15f, 0.35f);
     });
 
+
+    // =====================================================================================
+    // REGGAETÓN MEXA — el cruce del perreo con lo regional: requinto, docerola, tuba, trompeta,
+    // acordeón, güiro de cumbia y el eco sonidero (timbres recreados desde cero)
+    // =====================================================================================
+    add (CMEXA, "REQUINTO SIERREÑO PERREO", [] (P& p) {
+        p.off (1).sample (S_REQUINTO, 0.85f).f1 (LP24, 11000, 0.05f).amp (0.001f, 2.0f, 0.0f, 0.35f).vel (0.6f)
+         .dly (D_8D, 0.12f, 0.25f).rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "DOCEROLA TUMBADA", [] (P& p) {
+        p.off (1).sample (S_DOCE, 0.85f).f1 (LP24, 10000, 0.05f).amp (0.001f, 3.0f, 0.0f, 0.5f).vel (0.6f)
+         .cho (0.2f, 0.25f, 0.35f).rev (0.22f, 0.5f);
+    });
+    add (CMEXA, "REQUINTO TUMBADO (ARP)", [] (P& p) {
+        p.off (1).sample (S_REQUINTO, 0.85f).f1 (LP24, 10000, 0.05f).amp (0.001f, 0.9f, 0.0f, 0.25f)
+         .arp (A_UPDOWN, R_16T, 2, 0.6f).dly (D_8D, 0.12f, 0.25f).rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "REQUINTO WAVETABLE PLUCK", [] (P& p) {
+        p.osc (1, REQUINTOWT, 0.0f, 0.55f).f1 (LP24, 9000, 0.1f).amp (0.001f, 1.0f, 0.0f, 0.3f)
+         .env (2, 0.001f, 0.8f, 0.0f, 0.3f).m (sEnv2, "o1_pos", 1.0f).m (sVel, "o1_pos", -0.3f).dly (D_8D, 0.18f, 0.3f).rev (0.2f, 0.45f);
+    });
+    add (CMEXA, "TOLOLOCHE DEMBOW", [] (P& p) {
+        p.osc (1, BASICO, SIN, 0.35f).tune (1, -12).to (1, DIRECTO).sample (S_TOLOLOCHE, 0.85f).mono (0.0f)
+         .f1 (LP24, 3500, 0.05f).amp (0.001f, 1.0f, 0.0f, 0.2f).comp (-18, 4, 4).noStd();
+    });
+    add (CMEXA, "TUBA 808 DE BANDA", [] (P& p) {
+        p.osc (1, SUB808, 0.25f, 0.45f).to (1, DIRECTO).sample (S_TUBA, 0.8f).mono (0.05f)
+         .f1 (LP24, 3000, 0.1f).amp (0.005f, 0.8f, 0.6f, 0.2f).dist (SUAVE, 0.3f, 0.4f).comp (-18, 4, 4).noStd();
+    });
+    add (CMEXA, "TUBA STACCATO", [] (P& p) {
+        p.off (1).sample (S_TUBA, 0.9f).f1 (LP24, 4000, 0.05f).amp (0.005f, 0.25f, 0.0f, 0.08f).mono (0.0f).comp (-18, 3, 3).noStd();
+    });
+    add (CMEXA, "TUBA WAVETABLE GROWL", [] (P& p) {
+        p.osc (1, TUBAWT, 0.0f, 0.55f).osc (2, BASICO, SIN, 0.35f).tune (2, -12).to (2, DIRECTO).mono (0.06f)
+         .f1 (LP24, 1800, 0.25f, 0.1f).amp (0.005f, 0.5f, 0.8f, 0.15f).env (2, 0.001f, 0.4f, 0.2f, 0.2f)
+         .m (sEnv2, "o1_pos", 0.9f).m (sEnv2, "f1_cut", 0.2f).dist (SUAVE, 0.35f, 0.4f).noStd();
+    });
+    add (CMEXA, "TROMPETA MARIACHI LEAD", [] (P& p) {
+        p.off (1).sample (S_TROMPETA, 0.85f, F1, true, true).mono (0.03f, true).f1 (LP24, 9000, 0.05f)
+         .amp (0.01f, 0.5f, 1.0f, 0.2f).rev (0.25f, 0.55f).dly (D_8D, 0.1f, 0.25f);
+    });
+    add (CMEXA, "TROMPETAS EN TERCERAS", [] (P& p) {
+        p.osc (1, TROMPETAWT, 0.3f, 0.3f).tune (1, 4).sample (S_TROMPETA, 0.75f, F1, true, true).f1 (LP24, 8000, 0.05f)
+         .amp (0.01f, 0.5f, 1.0f, 0.25f).lfo (1, L_SIN, 6.0f, 0.3f).m (sLfo1, "o1_fine", ct (25)).rev (0.25f, 0.55f);
+    });
+    add (CMEXA, "CHARCHETA DE BANDA (ARP)", [] (P& p) {
+        p.osc (1, TROMPETAWT, 0.2f, 0.45f).uni (1, 3, 0.12f, 0.6f).f1 (LP24, 7000, 0.1f).amp (0.003f, 0.2f, 0.0f, 0.08f)
+         .arp (A_ACORDE, R_8, 1, 0.45f, RY_CONTRA).comp (-18, 4, 4).rev (0.12f, 0.35f);
+    });
+    add (CMEXA, "ACORDEÓN NORTEÑO", [] (P& p) {
+        p.off (1).sample (S_ACORDEON, 0.85f, F1, true, true).f1 (LP24, 7000, 0.05f).amp (0.03f, 0.5f, 1.0f, 0.15f)
+         .rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "ACORDEÓN PERREO", [] (P& p) {
+        p.osc (1, ACORDEON, 0.4f, 0.3f).sample (S_ACORDEON, 0.7f, F1, true, true).f1 (LP24, 6000, 0.1f)
+         .amp (0.005f, 0.4f, 0.0f, 0.12f).dist (SUAVE, 0.2f, 0.3f).dly (D_8D, 0.15f, 0.3f).rev (0.15f, 0.4f);
+    });
+    // cumbia rebajada: el acordeón "lento", más grave y lavado, como cinta a menor velocidad
+    add (CMEXA, "CUMBIA REBAJADA", [] (P& p) {
+        p.off (1).sample (S_ACORDEON, 0.85f, F1, true, true, -3.0f).f1 (LP12, 2600, 0.1f).amp (0.08f, 0.5f, 1.0f, 0.6f)
+         .cho (0.45f, 0.18f, 0.7f).rev (0.4f, 0.75f).dly (D_4, 0.2f, 0.4f);
+    });
+    add (CMEXA, "GÜIRO DE CUMBIA", [] (P& p) { p.hit (S_GUIRO, 0.85f, 0.3f).rev (0.08f, 0.3f).noStd(); });
+    add (CMEXA, "GÜIRO CUMBIA (ARP)", [] (P& p) {
+        p.hit (S_GUIRO, 0.8f, 0.2f).arp (A_UP, R_8, 1, 0.5f, RY_RECTO, 0.1f).rev (0.08f, 0.3f).noStd();
+    });
+    // eco sonidero: lead cuadrado con el delay largo de los bailes
+    add (CMEXA, "LEAD SONIDERO ECO", [] (P& p) {
+        p.osc (1, PWM, 0.4f, 0.5f).osc (2, BASICO, SAW, 0.25f).tune (2, 12, 4).mono (0.04f, true).f1 (LP24, 4200, 0.2f)
+         .amp (0.003f, 0.3f, 0.85f, 0.2f).lfo (1, L_SIN, 5.5f, 0.4f).m (sLfo1, "o1_fine", ct (15))
+         .dly (D_4T, 0.4f, 0.6f).rev (0.3f, 0.6f);
+    });
+    add (CMEXA, "SIRENA SONIDERA", [] (P& p) {
+        p.off (1).sample (S_SIRENA, 0.8f, F1, true, true).f1 (LP24, 7000, 0.1f).amp (0.01f, 0.5f, 1.0f, 0.4f)
+         .dly (D_4T, 0.45f, 0.6f).rev (0.3f, 0.7f).noStd();
+    });
+    add (CMEXA, "808 MEXA OSCURO", [] (P& p) {
+        p.osc (1, SUB808, 0.45f, 0.6f).mono (0.08f).f1 (LP24, 1400, 0.15f).amp (0.001f, 1.6f, 0.5f, 0.3f)
+         .env (2, 0.001f, 0.3f, 0.0f, 0.2f).m (sEnv2, "f1_cut", 0.25f).dist (DURO, 0.35f, 0.45f).noStd();
+    });
+    add (CMEXA, "LEAD NEÓN CDMX", [] (P& p) {
+        p.osc (1, SIERRA, 0.5f, 0.45f).uni (1, 5, 0.25f, 0.8f).osc (2, GLASS, 0.3f, 0.25f).tune (2, 12).mono (0.05f, true)
+         .f1 (LP24, 5200, 0.2f).amp (0.005f, 0.4f, 0.85f, 0.25f).dly (D_8D, 0.22f, 0.35f).rev (0.25f, 0.55f).pha (0.15f, 0.2f, 0.3f);
+    });
+    add (CMEXA, "DOCEROLA + PAD NOCTURNO", [] (P& p) {
+        p.osc (1, CUERDAS, 0.4f, 0.25f).uni (1, 5, 0.2f, 0.9f).sample (S_DOCE, 0.75f).f1 (LP24, 6500, 0.1f)
+         .amp (0.002f, 2.5f, 0.3f, 1.0f).cho (0.2f).rev (0.4f, 0.75f);
+    });
+    add (CMEXA, "MARIACHI STAB", [] (P& p) {
+        p.osc (1, TROMPETAWT, 0.1f, 0.4f).osc (2, TROMPETAWT, 0.2f, 0.3f).tune (2, 7).sample (S_METALES, 0.5f)
+         .f1 (LP24, 9000, 0.05f).amp (0.003f, 0.5f, 0.0f, 0.15f).poly (8).comp (-18, 4, 4).rev (0.18f, 0.45f);
+    });
+
     return v;
 }
 } // namespace
@@ -1638,7 +1733,7 @@ const std::vector<FactoryPreset>& factoryPresets()
         l.insert (l.end(), bank.begin(), bank.end());
         // los presets se agrupan por categoría (orden estable dentro de cada una)
         juce::StringArray cats { "INIT" };
-        for (auto* c : { CICON, C808, CPLK, CMAL, CLEAD, CFLA, CBRS, CSTR, CKEY, CGTR, CPAD, CVOX, CCHOP, CINST, CARP, CFX, CPERC, CLAT, CTEX })
+        for (auto* c : { CICON, CMEXA, C808, CPLK, CMAL, CLEAD, CFLA, CBRS, CSTR, CKEY, CGTR, CPAD, CVOX, CCHOP, CINST, CARP, CFX, CPERC, CLAT, CTEX })
             cats.add (U (c));
         for (auto& p : l) cats.addIfNotAlreadyThere (U (p.category));
         std::stable_sort (l.begin(), l.end(), [cats] (const FactoryPreset& a, const FactoryPreset& b)

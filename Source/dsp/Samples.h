@@ -1084,6 +1084,129 @@ inline Rendered render (int id)
             bakeLoop (out.ch, out.loopStart, out.loopEnd, ns (0.7));
             return out;
         }
+        // ------------------------------------------------------------------ MEXA
+        case S_REQUINTO:
+        {
+            // requinto sierreño: cuerdas cortas y brillantes, ataque de púa marcado
+            const double f = midiHz (60);
+            auto v = pluck (f, 2.2, 0.78f, 0.11f, 1.7, r);
+            addInto (v, pluck (f * std::exp2 (4.0 / 1200.0), 2.2, 0.75f, 0.13f, 1.5, r), 0.35f, ns (0.003));
+            filt (v, BQ (BQ::PK, 2800, 1.0, 5.0)); filt (v, BQ (BQ::PK, 250, 1.2, 3.0)); filt (v, BQ (BQ::HP, 110, 0.7));
+            addInto (v, burst (0.006, 0.002, BQ (BQ::BP, 4000, 1.0), r), 0.15f);
+            return mono (v, 60.0f);
+        }
+        case S_DOCE:
+        {
+            // docerola: cada curso con su octava, rasgueo con un pelo de desfase
+            const double f = midiHz (48);
+            Vec v;
+            addInto (v, pluck (f, 3.2, 0.6f, 0.14f, 2.8, r), 1.0f);
+            addInto (v, pluck (f * 2.0 * std::exp2 (-5.0 / 1200.0), 3.2, 0.85f, 0.18f, 2.0, r), 0.7f, ns (0.009));
+            addInto (v, pluck (f * std::exp2 (7.0 / 1200.0), 3.2, 0.62f, 0.16f, 2.6, r), 0.6f, ns (0.004));
+            filt (v, BQ (BQ::PK, 3200, 1.0, 4.0)); filt (v, BQ (BQ::PK, 180, 1.2, 3.0)); filt (v, BQ (BQ::HP, 70, 0.7));
+            return mono (v, 48.0f);
+        }
+        case S_TOLOLOCHE:
+        {
+            // contrabajo pulsado: grave, redondo, con el "tok" del dedo
+            const double f = midiHz (36);
+            auto v = pluck (f, 2.5, 0.22f, 0.3f, 1.6, r);
+            filt (v, BQ (BQ::PK, 90, 1.0, 5.0)); filt (v, BQ (BQ::PK, 700, 1.5, 3.0)); filt (v, BQ (BQ::LP, 2500, 0.7));
+            addInto (v, burst (0.01, 0.004, BQ (BQ::BP, 900, 1.2), r), 0.2f);
+            softClip (v, 1.3f);
+            return mono (v, 36.0f);
+        }
+        case S_TUBA:
+        {
+            // tuba de banda: sopla con poco brillo y mucho cuerpo
+            const double f = midiHz (36);
+            auto v = brass (f, 0.9, 2, 5.0, 71, 9.0);
+            filt (v, BQ (BQ::PK, 220, 1.0, 4.0)); filt (v, BQ (BQ::LP, 2200, 0.7));
+            fadeOut (v, 0.08);
+            softClip (v, 1.4f);
+            return mono (v, 36.0f);
+        }
+        case S_TROMPETA:
+        {
+            // trompeta de mariachi: brillante, vibrato ancho; loop sostenido de 6 ciclos de vibrato
+            const double f = midiHz (67), dur = 1.8, vr = 6.0;
+            const int N = ns (dur);
+            Vec v ((size_t) N, 0.0f);
+            double ph = 0.0;
+            const int H = juce::jmin (40, (int) (SR * 0.45 / (f * 1.05)));
+            for (int n = 0; n < N; ++n)
+            {
+                const double t = (double) n / SR;
+                const double vib = t < 0.2 ? 0.0 : 28.0 * std::sin (twoPi * vr * (t - 0.2));
+                const double scoop = t < 0.05 ? -60.0 * (1.0 - t / 0.05) : 0.0;
+                ph += f * std::exp2 ((vib + scoop) / 1200.0) / SR; ph -= std::floor (ph);
+                const double a = juce::jmin (1.0, t / 0.03);
+                const double br = 5.0 + 20.0 * (t < 0.06 ? t / 0.06 : 0.8 + 0.2 * std::exp (-(t - 0.06) * 4.0));
+                double y = 0.0;
+                for (int k = 1; k <= H; ++k) y += std::sin (twoPi * ph * k) * std::exp (-(double) k / br) / std::pow ((double) k, 0.35);
+                v[(size_t) n] = (float) (y * a);
+            }
+            filt (v, BQ (BQ::PK, 1400, 0.9, 5.0)); filt (v, BQ (BQ::HP, 200, 0.7));
+            softClip (v, 1.6f);
+            Rendered out = mono (v, 67.0f, 0.8f);
+            out.loopStart = ns (0.2 + 1.0 / vr * 2.0); out.loopEnd = out.loopStart + juce::roundToInt (SR * 6.0 / vr);
+            bakeLoop (out.ch, out.loopStart, out.loopEnd, ns (0.05));
+            return out;
+        }
+        case S_ACORDEON:
+        {
+            // acordeón norteño: tres lengüetas (una afinada, dos "musette" desafinadas), fuelle que respira
+            const double f = midiHz (60), dur = 2.6;
+            const int N = ns (dur);
+            std::vector<Vec> ch (2, Vec ((size_t) N, 0.0f));
+            const double det[] = { 0.0, 14.0, -11.0 };
+            for (int reed = 0; reed < 3; ++reed)
+            {
+                double ph = r.nextDouble();
+                const double fr = f * std::exp2 (det[reed] / 1200.0);
+                const int H = juce::jmin (36, (int) (SR * 0.45 / fr));
+                for (int n = 0; n < N; ++n)
+                {
+                    const double t = (double) n / SR;
+                    ph += fr / SR; ph -= std::floor (ph);
+                    double y = 0.0;
+                    for (int k = 1; k <= H; ++k) y += std::sin (twoPi * ph * k) * std::sin (3.14159 * k * 0.22) / k;   // pulso estrecho
+                    const double a = juce::jmin (1.0, t / 0.04) * (1.0 + 0.04 * std::sin (twoPi * 0.5 * t));
+                    const float pan = reed == 0 ? 0.5f : (reed == 1 ? 0.2f : 0.8f);
+                    ch[0][(size_t) n] += (float) (y * a) * std::cos (pan * 1.5708f);
+                    ch[1][(size_t) n] += (float) (y * a) * std::sin (pan * 1.5708f);
+                }
+            }
+            for (auto& c : ch) { filt (c, BQ (BQ::PK, 1100, 1.0, 4.0)); filt (c, BQ (BQ::HP, 150, 0.7)); filt (c, BQ (BQ::LP, 6000, 0.7)); }
+            float m = 1.0e-6f;
+            for (auto& c : ch) for (auto x : c) m = juce::jmax (m, std::abs (x));
+            for (auto& c : ch) for (auto& x : c) x *= 0.8f / m;
+            Rendered out; out.ch = std::move (ch); out.root = 60.0f;
+            out.loopStart = ns (0.4); out.loopEnd = ns (2.4);   // 2 s = 1 ciclo de fuelle
+            bakeLoop (out.ch, out.loopStart, out.loopEnd, ns (0.3));
+            return out;
+        }
+        case S_GUIRO:
+        {
+            // güiro de cumbia: raspado de ida (largo) con dientes que se aceleran
+            const int N = ns (0.32);
+            Vec v ((size_t) N, 0.0f);
+            double t = 0.0;
+            int k = 0;
+            while (t < 0.24)
+            {
+                Vec tick ((size_t) ns (0.008), 0.0f);
+                mode (tick, 2400 + 600 * r.nextDouble(), 0.6, 0.006);
+                mode (tick, 4100 + 900 * r.nextDouble(), 0.4, 0.004);
+                addInto (tick, burst (0.004, 0.0015, BQ (BQ::BP, 3500, 1.0), r), 0.5f);
+                addInto (v, tick, (float) (0.6 + 0.4 * std::sin (3.14159 * t / 0.24)), ns (t));
+                t += 0.0105 - 0.004 * (t / 0.24) + 0.0008 * r.nextDouble();
+                ++k;
+            }
+            v.resize ((size_t) N);
+            filt (v, BQ (BQ::HP, 900, 0.7));
+            return mono (v, 60.0f, 0.75f);
+        }
         default: break;
     }
     return mono (Vec ((size_t) 64, 0.0f), 60.0f);
@@ -1167,6 +1290,10 @@ struct FullWavetableBank : WavetableBank
         tables.push_back (tableFromSample ("CORO AAH", ch0 (S_CORO_AH), c4, 0.5, 3.6, 1.0));
         { auto v = vowelSweep (0, c3, "uoaei", 6.0); tables.push_back (tableFromSample ("VOZ GRAVE", v, c3, 0.1, 2.1)); }
         { auto v = vowelSweep (0, c3, "oaeie", 12.0); softClip (v, 2.5f); tables.push_back (tableFromSample ("GRITO", v, c3, 0.1, 2.1)); }
+        // tercera tanda: mexa
+        tables.push_back (tableFromSample ("REQUINTO", ch0 (S_REQUINTO), c4, 0.04, 1.5, 1.6));
+        tables.push_back (tableFromSample ("TROMPETA", ch0 (S_TROMPETA), midiHz (67), 0.02, 0.2, 1.0));
+        tables.push_back (tableFromSample ("TUBA", ch0 (S_TUBA), midiHz (36), 0.02, 0.7, 1.0));
     }
 };
 

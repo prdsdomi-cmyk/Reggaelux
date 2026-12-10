@@ -146,6 +146,7 @@ struct Voice
     double smpPos = 0.0;
     bool smpDone = false;
     float pink[7] {};
+    float nzLp[2] {}, nzHp[2] {};   // color del ruido según la nota
 
     FilterChannel fch[numFilters][2];
     float prevG[numFilters] { -1.0f, -1.0f };
@@ -366,6 +367,22 @@ struct Voice
                     pink[6] = w * 0.115926f;
                     tmp[0][i] = pv * gL; tmp[1][i] = pv * gR;
                 }
+            }
+            if (b.smp.type <= 1 && b.smp.key)
+            {
+                // el ruido no tiene tono: lo "afinamos" moviendo su banda con la nota (Do4 = casi intacto)
+                const float k = std::exp2 ((pitch - 60.0f + b.smp.tune + bendSemis) / 12.0f);
+                const float fl = juce::jmin ((float) sr * 0.45f, 14000.0f * k), fh = juce::jmin (fl * 0.5f, 150.0f * k);
+                const float al = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * fl / (float) sr);
+                const float ah = 1.0f - std::exp (-juce::MathConstants<float>::twoPi * fh / (float) sr);
+                const float comp = 1.0f + 0.6f * juce::jlimit (0.0f, 1.0f, 1.0f - k);
+                for (int c = 0; c < 2; ++c)
+                    for (int i = 0; i < n; ++i)
+                    {
+                        nzLp[c] += al * (tmp[c][i] - nzLp[c]);
+                        nzHp[c] += ah * (nzLp[c] - nzHp[c]);
+                        tmp[c][i] = (nzLp[c] - nzHp[c]) * comp;
+                    }
             }
             else if (b.smp.data != nullptr && ! smpDone)
             {
