@@ -211,7 +211,7 @@ ReggaeluxEditor::ReggaeluxEditor (ReggaeluxProcessor& p) : AudioProcessorEditor 
 {
     addAndMakeVisible (content);
     setResizable (true, true);
-    setResizeLimits (700, 394, 2100, 1182);
+    setResizeLimits (980, 551, 2520, 1418);
     if (auto* c = getConstrainer()) c->setFixedAspectRatio ((double) ReggaeluxContent::W / ReggaeluxContent::H);
     setSize (1260, 709);
 }
@@ -221,4 +221,8 @@ void ReggaeluxEditor::resized()
     const float s = (float) getWidth() / (float) ReggaeluxContent::W;
     content.setTransform (juce::AffineTransform::scale (s));
     content.setBounds (0, 0, ReggaeluxContent::W, ReggaeluxContent::H);
+    // por debajo del tamaño de diseño, el texto pequeño compensa parte de la reducción
+    ui::setTextBoost (s < 1.0f ? std::pow (1.0f / s, 0.6f) : 1.0f);
+    content.sendLookAndFeelChange();   // los combos y etiquetas recalculan su fuente
+    content.repaint();
 }

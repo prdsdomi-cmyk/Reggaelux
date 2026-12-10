@@ -251,6 +251,7 @@ class MatrixRow : public juce::Component
 public:
     MatrixRow (ReggaeluxProcessor&, int slot);
     void paint (juce::Graphics&) override;
+    void lookAndFeelChanged() override { value.setFont (monoFont (11.5f)); }
     void resized() override;
 private:
     ReggaeluxProcessor& proc;

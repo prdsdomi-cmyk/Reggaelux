@@ -27,6 +27,7 @@ const juce::Colour text   = light;
 
 juce::Font font (float size, bool bold = true, bool italic = false);
 juce::Font monoFont (float size);
+void setTextBoost (float boost);   // 1 = tamaño normal
 void glowText (juce::Graphics&, const juce::String&, juce::Rectangle<int>, juce::Colour, juce::Justification, float spread = 1.5f);
 void drawPanel (juce::Graphics&, juce::Rectangle<int>, juce::Colour rim = col::gray);
 void sectionTitle (juce::Graphics&, const juce::String&, juce::Rectangle<int>);   // "OSCILADORES" espaciado

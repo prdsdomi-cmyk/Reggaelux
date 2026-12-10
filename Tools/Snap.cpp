@@ -329,6 +329,20 @@ int main (int argc, char** argv)
         juce::FileOutputStream os (out);
         juce::PNGImageFormat().writeImageToStream (img, os);
     }
+    {
+        // calidad del texto al redimensionar: ventana pequeña y grande, pantalla normal (1x) y retina (2x)
+        const std::pair<int, float> sizes[] = { { 980, 1.0f }, { 980, 2.0f }, { 2400, 1.0f } };
+        for (auto& sz : sizes)
+        {
+            ed->setSize (sz.first, juce::roundToInt (sz.first * 709.0 / 1260.0));
+            auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, sz.second);
+            juce::File out (juce::String (argv[1]) + "-escala-" + juce::String (sz.first) + "-" + juce::String ((int) sz.second) + "x.png");
+            out.deleteFile();
+            juce::FileOutputStream os (out);
+            juce::PNGImageFormat().writeImageToStream (img, os);
+        }
+        ed->setSize (1260, 709);
+    }
     p->setWavetableModel (0, demo, true);
     p->setParam ("o1_pos", 31.0f / 63.0f);
     re->showPage (0);

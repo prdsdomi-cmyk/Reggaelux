@@ -762,7 +762,6 @@ MatrixRow::MatrixRow (ReggaeluxProcessor& p, int s)
     amtAtt = std::make_unique<APVTS::SliderAttachment> (p.apvts, rx::slotId (s, "amt"), amt);
     amt.setDoubleClickReturnValue (true, 0.0);
     addAndMakeVisible (amt);
-    value.setFont (monoFont (11.5f));
     value.setColour (juce::Label::textColourId, col::lime);
     value.setJustificationType (juce::Justification::centred);
     amt.onValueChange();

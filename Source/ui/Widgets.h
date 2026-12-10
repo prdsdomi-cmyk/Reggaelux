@@ -15,6 +15,7 @@ public:
     void setCompact (bool c) { compact = c; resized(); }   // perilla a la izquierda, texto a la derecha
 
     void resized() override;
+    void lookAndFeelChanged() override;   // vuelve a calcular las fuentes al cambiar el tamaño de la ventana
     void paintOverChildren (juce::Graphics&) override;
     void mouseDown (const juce::MouseEvent&) override;
     void mouseDrag (const juce::MouseEvent&) override;
@@ -28,6 +29,7 @@ public:
     juce::Label label, value;
 
 private:
+    std::function<void()> applyFonts;
     void updateValue();
     void timerCallback() override;
     void showModMenu();

@@ -42,14 +42,14 @@ RKnob::RKnob (ReggaeluxProcessor& p, const juce::String& id, const juce::String&
     addAndMakeVisible (slider);
 
     label.setJustificationType (juce::Justification::centred);
-    label.setFont (font (big ? 11.5f : 10.0f));
+    applyFonts = [this, isBig = big] { label.setFont (font (isBig ? 11.5f : 10.0f)); value.setFont (monoFont (isBig ? 11.0f : 9.5f)); };
+    applyFonts();
     label.setColour (juce::Label::textColourId, source > 0 ? col::lime : col::light.withAlpha (0.82f));
     label.setInterceptsMouseClicks (false, false);
     label.setMinimumHorizontalScale (0.6f);
     addAndMakeVisible (label);
 
     value.setJustificationType (juce::Justification::centred);
-    value.setFont (monoFont (big ? 11.0f : 9.5f));
     value.setColour (juce::Label::textColourId, c == col::lime ? col::lime : col::dim);
     value.setInterceptsMouseClicks (false, false);
     value.setMinimumHorizontalScale (0.7f);
@@ -94,6 +94,8 @@ void RKnob::setParam (const juce::String& id, const juce::String& text)
     lastHash = -999.0f;
     repaint();
 }
+
+void RKnob::lookAndFeelChanged() { if (applyFonts) applyFonts(); }
 
 void RKnob::resized()
 {

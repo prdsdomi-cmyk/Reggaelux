@@ -2,17 +2,52 @@
 
 namespace ui
 {
+// Cuando la ventana se achica, el texto pequeño crece un poco para seguir legible (lo fija el editor).
+static std::atomic<float> textBoost { 1.0f };
+void setTextBoost (float b) { textBoost = juce::jlimit (1.0f, 1.3f, b); }
+
+static float boosted (float size)
+{
+    // solo el texto pequeño (≤ 12 pt): los títulos grandes ya se leen bien a cualquier tamaño
+    const float b = textBoost.load();
+    return size <= 12.0f ? size * (1.0f + (b - 1.0f) * juce::jlimit (0.0f, 1.0f, (13.0f - size) / 4.0f)) : size;
+}
+
+// Tipografías de interfaz de cada sistema: vectoriales, con buen hinting, y con métricas parecidas en Mac y Windows.
+static juce::String sansName()
+{
+   #if JUCE_MAC
+    return "Helvetica Neue";
+   #elif JUCE_WINDOWS
+    return "Segoe UI";
+   #else
+    return juce::Font::getDefaultSansSerifFontName();
+   #endif
+}
+
+static juce::String monoName()
+{
+   #if JUCE_MAC
+    return "Menlo";
+   #elif JUCE_WINDOWS
+    return "Consolas";
+   #else
+    return juce::Font::getDefaultMonospacedFontName();
+   #endif
+}
+
 juce::Font font (float size, bool bold, bool italic)
 {
     int style = juce::Font::plain;
     if (bold) style |= juce::Font::bold;
     if (italic) style |= juce::Font::italic;
-    return juce::Font (juce::FontOptions (size, style));
+    return juce::Font (juce::FontOptions (sansName(), boosted (size), style));
 }
 
 juce::Font monoFont (float size)
 {
-    return juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), size, juce::Font::plain));
+    // la mono pequeña se dibuja un punto más grande y en negrita ligera: a 9 pt se deshacía al reducir
+    return juce::Font (juce::FontOptions (monoName(), boosted (size + 0.5f), juce::Font::plain));
 }
 
 void glowText (juce::Graphics& g, const juce::String& t, juce::Rectangle<int> r, juce::Colour c, juce::Justification j, float)
