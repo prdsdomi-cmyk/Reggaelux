@@ -189,7 +189,7 @@ const char* const CLAT   = "PERCUSIÓN LATINA";
 const char* const CINST  = "INSTRUMENTOS LATINOS";
 const char* const CTEX   = "TEXTURAS Y LO-FI";
 const char* const CMEXA  = "REGGAETÓN MEXA";
-const char* const CEXP   = "EXPERIMENTALES";
+const char* const CEXP   = "SONIDOS FRESCOS";
 const char* const CGLI   = "GLITCH Y MOVIMIENTO";
 const char* const CHIB   = "HÍBRIDOS DE SAMPLES";
 constexpr int PK_DUMMY = -1;   // "sin filtro especial": solo saturación
@@ -1275,7 +1275,7 @@ std::vector<FactoryPreset> buildBank()
     add (CLAT, "CONGA SLAP", [] (P& p) { p.hit (S_CONGA_SLAP, 0.9f, 0.3f).rev (0.1f, 0.35f).noStd(); });
     add (CLAT, "BONGÓ", [] (P& p) { p.hit (S_BONGO, 0.9f, 0.4f).rev (0.1f, 0.35f).noStd(); });
     add (CLAT, "TAMBORA", [] (P& p) { p.hit (S_TAMBORA, 0.9f, 0.7f).rev (0.08f, 0.3f).noStd(); });
-    add (CLAT, "CENCERRO", [] (P& p) { p.hit (S_CENCERRO, 0.85f, 0.5f).rev (0.1f, 0.35f).noStd(); });
+    add (CLAT, "CENCERRO SAMPLEADO", [] (P& p) { p.hit (S_CENCERRO, 0.85f, 0.5f).rev (0.1f, 0.35f).noStd(); });
     add (CLAT, "CLAVE", [] (P& p) { p.hit (S_CLAVE, 0.85f, 0.2f).rev (0.1f, 0.35f).noStd(); });
     add (CLAT, "GÜIRA", [] (P& p) { p.hit (S_GUIRA, 0.8f, 0.25f).rev (0.06f, 0.3f).noStd(); });
     add (CLAT, "MARACA", [] (P& p) { p.hit (S_MARACA, 0.8f, 0.2f).rev (0.06f, 0.3f).noStd(); });
@@ -1300,18 +1300,13 @@ std::vector<FactoryPreset> buildBank()
     // =====================================================================================
     // TEXTURAS Y LO-FI — fondos en loop y capas híbridas
     // =====================================================================================
-    add (CTEX, "VINILO", [] (P& p) { p.off (1).sample (S_VINILO, 1.0f, DIRECTO, true, true).amp (0.05f, 0.5f, 1.0f, 0.5f).noStd(); });
-    add (CTEX, "CINTA", [] (P& p) { p.off (1).sample (S_CINTA, 0.6f, DIRECTO, true, true).amp (0.1f, 0.5f, 1.0f, 0.6f).noStd(); });
-    add (CTEX, "LLUVIA", [] (P& p) { p.off (1).sample (S_LLUVIA, 0.8f, DIRECTO, true, true).amp (0.3f, 0.5f, 1.0f, 1.0f).noStd(); });
-    add (CTEX, "OLAS DE PLAYA", [] (P& p) { p.off (1).sample (S_OLAS, 0.85f, DIRECTO, true, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
-    add (CTEX, "VIENTO", [] (P& p) { p.off (1).sample (S_VIENTO, 0.8f, DIRECTO, true, true).amp (0.5f, 0.5f, 1.0f, 1.5f).noStd(); });
     add (CTEX, "PAD PLAYA AL ATARDECER", [] (P& p) {
-        p.osc (1, CUERDAS, 0.35f, 0.45f).uni (1, 6, 0.3f, 0.9f).osc (2, CORO, 0.5f, 0.25f).sample (S_OLAS, 0.35f, DIRECTO, false, true)
+        p.osc (1, CUERDAS, 0.35f, 0.45f).uni (1, 6, 0.3f, 0.9f).osc (2, CORO, 0.5f, 0.25f)
          .f1 (LP24, 2500, 0.15f).amp (0.8f, 1.0f, 1.0f, 2.0f).lfo (1, L_SMOOTH, 0.15f, 0.6f).m (sLfo1, "f1_cut", 0.1f)
          .rev (0.45f, 0.85f).cho (0.25f);
     });
-    add (CTEX, "RHODES BAJO LA LLUVIA", [] (P& p) {
-        p.osc (1, PIANO, 0.3f, 0.5f).sample (S_LLUVIA, 0.3f, DIRECTO, false, true).f1 (LP12, 2800, 0.1f)
+    add (CTEX, "RHODES NOCTURNO LO-FI", [] (P& p) {
+        p.osc (1, PIANO, 0.3f, 0.5f).f1 (LP12, 2800, 0.1f)
          .amp (0.002f, 2.5f, 0.35f, 0.8f).lfo (1, L_SIN, 4.0f, 0.0f, 0.0f, true).m (sLfo1, "o1_pan", 0.3f).cho (0.2f).rev (0.3f, 0.6f);
     });
     add (CTEX, "LO-FI CINTA VIEJA", [] (P& p) {
@@ -1328,7 +1323,7 @@ std::vector<FactoryPreset> buildBank()
     // FX SAMPLEADOS — transiciones listas para el drop
     // =====================================================================================
     add (CFX, "SIRENA DUB", [] (P& p) { p.off (1).sample (S_SIRENA, 0.8f, F1, true, true).f1 (LP24, 12000, 0.05f).amp (0.01f, 0.5f, 1.0f, 0.3f).dly (D_8D, 0.25f, 0.45f).noStd(); });
-    add (CFX, "BOCINA AIR HORN", [] (P& p) { p.hit (S_BOCINA, 0.85f, 0.2f).rev (0.15f, 0.5f).noStd(); });
+    add (CFX, "BOCINA SAMPLEADA", [] (P& p) { p.hit (S_BOCINA, 0.85f, 0.2f).rev (0.15f, 0.5f).noStd(); });
     add (CFX, "LÁSER", [] (P& p) { p.hit (S_LASER, 0.8f, 0.3f).rev (0.12f, 0.4f).noStd(); });
     add (CFX, "SUBIDA 4 SEGUNDOS", [] (P& p) { p.hit (S_SUBIDA, 0.8f, 0.3f).rev (0.25f, 0.7f).noStd(); });
     add (CFX, "BAJADA", [] (P& p) { p.hit (S_BAJADA, 0.8f, 0.5f).rev (0.25f, 0.7f).noStd(); });
@@ -1475,16 +1470,16 @@ std::vector<FactoryPreset> buildBank()
     add (CICON, "TIMBAL ROLL DE ENTRADA (ARP)", [] (P& p) {
         p.hit (S_TIMBAL, 0.85f, 0.3f).arp (A_UP, R_32, 1, 0.5f).rev (0.15f, 0.4f).noStd();
     });
-    add (CTEX, "OLAS + CUATRO LEJANO", [] (P& p) {
-        p.osc (1, CUATROWT, 0.6f, 0.3f).sample (S_OLAS, 0.4f, DIRECTO, false, true).f1 (LP12, 3000, 0.1f)
+    add (CTEX, "CUATRO LEJANO", [] (P& p) {
+        p.osc (1, CUATROWT, 0.6f, 0.3f).f1 (LP12, 3000, 0.1f)
          .amp (0.002f, 2.0f, 0.3f, 1.2f).rev (0.5f, 0.85f).dly (D_8D, 0.2f, 0.4f);
     });
-    add (CTEX, "VIENTO + CORO FANTASMA", [] (P& p) {
-        p.osc (1, COROWT, 0.5f, 0.3f).uni (1, 6, 0.3f, 1.0f).sample (S_VIENTO, 0.45f, DIRECTO, false, true).f1 (LP24, 3500, 0.15f)
+    add (CTEX, "CORO FANTASMA", [] (P& p) {
+        p.osc (1, COROWT, 0.5f, 0.3f).uni (1, 6, 0.3f, 1.0f).f1 (LP24, 3500, 0.15f)
          .amp (1.0f, 1.0f, 1.0f, 2.5f).lfo (1, L_SMOOTH, 0.1f, 0.0f).m (sLfo1, "o1_pos", 0.8f).rev (0.6f, 0.95f);
     });
-    add (CTEX, "LLUVIA + PIANO NOCTURNO", [] (P& p) {
-        p.osc (1, PIANOWT, 0.5f, 0.4f).sample (S_LLUVIA, 0.35f, DIRECTO, false, true).f1 (LP12, 3000, 0.1f)
+    add (CTEX, "PIANO NOCTURNO", [] (P& p) {
+        p.osc (1, PIANOWT, 0.5f, 0.4f).f1 (LP12, 3000, 0.1f)
          .amp (0.002f, 2.5f, 0.25f, 1.0f).rev (0.4f, 0.75f).dly (D_4, 0.15f, 0.35f);
     });
 
@@ -1585,28 +1580,7 @@ std::vector<FactoryPreset> buildBank()
     // =====================================================================================
     // EXPERIMENTALES — sonidos que no existen en otro banco de reggaetón
     // =====================================================================================
-    // 1) ruido afinado: el filtro peine convierte ruido y texturas en notas (sigue el teclado)
-    {
-        struct R { const char* name; int src; float fb; float bright; float rel; };
-        static const R rs[] = {
-            { "LLUVIA AFINADA",          S_LLUVIA, 0.85f, 0.6f, 1.2f },
-            { "OLAS QUE CANTAN",         S_OLAS,   0.9f,  0.4f, 2.0f },
-            { "VIENTO EN CUERDAS",       S_VIENTO, 0.92f, 0.5f, 1.8f },
-            { "VINILO RESONANTE",        S_VINILO, 0.94f, 0.7f, 0.8f },
-            { "CINTA HARMÓNICA",         S_CINTA,  0.88f, 0.5f, 1.0f },
-            { "RADIO FANTASMA AFINADA",  S_RADIO,  0.85f, 0.6f, 1.0f },
-            { "MARACAS DE CRISTAL",      S_MARACA, 0.93f, 0.8f, 0.6f },
-            { "GÜIRA QUE CANTA",         S_GUIRA,  0.9f,  0.8f, 0.5f },
-        };
-        for (auto& rr : rs)
-            add (CEXP, rr.name, [rr] (P& p) {
-                p.off (1).sample (rr.src, 0.9f, F1, false, true).f1 (COMB, 262, rr.fb, 0.0f, 1.0f)
-                 .f2 (LP12, 2500 + 9000 * rr.bright, 0.1f).serie().amp (0.01f, 0.5f, 1.0f, rr.rel)
-                 .rev (0.35f, 0.75f).dly (D_8D, 0.15f, 0.35f);
-                if (rr.src == S_VINILO) p.comp (-30, 6, 14);
-            });
-    }
-    // 2) escaneo aleatorio de wavetables sincronizado al tempo
+    // escaneo aleatorio de wavetables sincronizado al tempo
     {
         struct W { const char* name; int table; int sync; float cut; };
         static const W ws[] = {
@@ -1623,29 +1597,71 @@ std::vector<FactoryPreset> buildBank()
                  .dly (D_8D, 0.2f, 0.4f).rev (0.2f, 0.5f);
             });
     }
-    // 3) drones que evolucionan solos (para intros, puentes y cine urbano)
+
+    // musicales y frescos: timbres nuevos que encajan directo en una canción
     {
-        struct D { const char* name; int a; int b; float lfo; int filt; float cut; };
-        static const D ds[] = {
-            { "DRONE CATEDRAL DE CONCRETO", CORO,     ORGANO,   0.05f, LP24,  1800 },
-            { "DRONE NEÓN LÍQUIDO",         GLASS,    VOZFEM,   0.08f, BP,    1400 },
-            { "DRONE SUBTERRÁNEO",          SUB808,   FMORG,    0.04f, LP24,   600 },
-            { "DRONE METAL OXIDADO",        FMMET,    METALES,  0.06f, NOTCH, 2200 },
-            { "DRONE CORAL INFINITO",       COROWT,   CUERDAS,  0.03f, LP12,  2500 },
-            { "DRONE MAREA NOCTURNA",       CUATROWT, PIANOWT,  0.07f, SLP24, 2000 },
-            { "DRONE FRECUENCIA PERDIDA",   DIGI,     GRITOWT,  0.09f, BP,    1100 },
-            { "DRONE AURORA TROPICAL",      STEEL,    KALIMBA,  0.05f, LP24,  3000 },
+        enum Kind { PLUCK, KEYS, PAD, LEAD, BASS, ARPK, STAB };
+        struct F { const char* name; int table; float pos; int kind; int table2; float semi2; };
+        static const F fs[] = {
+            { "PLUCK CRISTAL DEMBOW",      GLASS,      0.2f, PLUCK, -1, 0 },
+            { "PLUCK MARIMBA NEÓN",        MARIMBAWT,  0.1f, PLUCK, GLASS, 12 },
+            { "PLUCK STEEL TROPICAL",      STEEL,      0.3f, PLUCK, -1, 0 },
+            { "GUITARRA LIMPIA CON ECO",   NYLONWT,    0.2f, PLUCK, -1, 0 },
+            { "TRES BRILLANTE",            TRESWT,     0.3f, PLUCK, -1, 0 },
+            { "KALIMBA DULCE",             KALIMBA,    0.3f, PLUCK, -1, 0 },
+            { "PIZZICATO MODERNO",         PIZZWT,     0.2f, PLUCK, CUERDAS, 12 },
+            { "CAMPANA FM SUAVE",          FMMET,      0.15f,PLUCK, -1, 0 },
+            { "KEYS NEÓN",                 RHODESWT,   0.3f, KEYS,  PWM, 0 },
+            { "PIANO BRILLANTE CHORUS",    PIANOWT,    0.4f, KEYS,  -1, 0 },
+            { "RHODES TRÉMOLO",            RHODESWT,   0.5f, KEYS,  -1, 0 },
+            { "ÓRGANO GOSPEL PERREO",      ORGANO,     0.5f, KEYS,  -1, 0 },
+            { "PAD AURORA",                CUERDAS,    0.4f, PAD,   COROWT, 7 },
+            { "PAD CATEDRAL",              CORO,       0.4f, PAD,   ORGANO, 12 },
+            { "PAD NOCTURNO SUAVE",        PIANOWT,    0.6f, PAD,   CUATROWT, 12 },
+            { "PAD PWM CÁLIDO",            PWM,        0.5f, PAD,   -1, 0 },
+            { "CORO ANGELICAL",            COROWT,     0.5f, PAD,   VOZFEM, 12 },
+            { "LEAD SUPERSAW ROMÁNTICO",   SIERRA,     0.6f, LEAD,  -1, 0 },
+            { "LEAD VOCAL MORPH",          VOZFEM,     0.2f, LEAD,  -1, 0 },
+            { "LEAD FLAUTA DE CAÑA",       CANAWT,     0.4f, LEAD,  -1, 0 },
+            { "SAXO DIGITAL NOCTURNO",     SAXOWT,     0.4f, LEAD,  -1, 0 },
+            { "LEAD CHIP NOSTÁLGICO",      CHIP,       0.4f, LEAD,  -1, 0 },
+            { "LEAD SYNC SUAVE",           SYNC,       0.2f, LEAD,  -1, 0 },
+            { "BAJO REESE PERREO",         SIERRA,     0.5f, BASS,  -1, 0 },
+            { "BAJO SUB REDONDO",          SUB808,     0.1f, BASS,  -1, 0 },
+            { "BAJO PLUCK MODERNO",        PWM,        0.3f, BASS,  -1, 0 },
+            { "ARP CRISTALINO (ARP)",      GLASS,      0.4f, ARPK,  -1, 0 },
+            { "ARPA SOÑADORA (ARP)",       ARPAWT,     0.3f, ARPK,  -1, 0 },
+            { "BRASS MODERNO",             BRASSWT,    0.4f, STAB,  -1, 0 },
+            { "STAB HOUSE BRILLANTE",      SIERRA,     0.5f, STAB,  PWM, 12 },
         };
-        for (auto& d : ds)
-            add (CEXP, d.name, [d] (P& p) {
-                p.osc (1, d.a, 0.2f, 0.45f).uni (1, 4, 0.2f, 1.0f).osc (2, d.b, 0.7f, 0.35f).tune (2, 7).uni (2, 3, 0.15f, 1.0f)
-                 .f1 (d.filt, d.cut, 0.35f).amp (1.2f, 1.0f, 1.0f, 3.0f)
-                 .lfo (1, L_SMOOTH, d.lfo, 0.0f, 0.0f, true).lfo (2, L_SIN, d.lfo * 1.7f, 0.0f, 0.0f, true)
-                 .m (sLfo1, "o1_pos", 0.8f).m (sLfo2, "o2_pos", -0.7f).m (sLfo1, "f1_cut", 0.15f).m (sLfo2, "o1_pan", 0.4f)
-                 .rev (0.6f, 0.95f).dly (D_4, 0.2f, 0.5f);
+        for (auto& f : fs)
+            add (CEXP, f.name, [f] (P& p) {
+                p.osc (1, f.table, f.pos, 0.5f);
+                if (f.table2 >= 0) p.osc (2, f.table2, 0.4f, 0.25f).tune (2, (int) f.semi2);
+                switch (f.kind)
+                {
+                    case PLUCK: p.f1 (LP24, 8000, 0.1f).amp (0.001f, 1.2f, 0.0f, 0.5f).env (2, 0.001f, 0.5f, 0.0f, 0.3f)
+                                 .m (sEnv2, "o1_pos", 0.4f).m (sEnv2, "f1_cut", 0.15f).vel (0.6f).dly (D_8D, 0.2f, 0.35f).rev (0.25f, 0.55f); break;
+                    case KEYS:  p.f1 (LP12, 6000, 0.1f).amp (0.002f, 2.5f, 0.4f, 0.6f).vel (0.6f).lfo (1, L_SIN, 4.5f, 0.0f, 0.0f, true)
+                                 .m (sLfo1, "o1_pan", 0.3f).cho (0.25f).rev (0.25f, 0.55f); break;
+                    case PAD:   p.uni (1, 5, 0.22f, 0.9f).f1 (LP24, 3500, 0.15f).amp (0.6f, 1.0f, 1.0f, 1.8f)
+                                 .lfo (1, L_SMOOTH, 0.15f, 0.0f, 0.0f, true).m (sLfo1, "o1_pos", 0.3f).m (sLfo1, "f1_cut", 0.08f)
+                                 .cho (0.25f).rev (0.45f, 0.8f); break;
+                    case LEAD:  p.uni (1, f.table == SIERRA ? 7 : 2, f.table == SIERRA ? 0.3f : 0.08f, 0.8f).mono (0.05f, true)
+                                 .f1 (LP24, 6000, 0.15f).amp (0.005f, 0.4f, 0.85f, 0.25f).lfo (1, L_SIN, 5.5f, 0.0f, 0.4f)
+                                 .m (sLfo1, "o1_fine", ct (12)).dly (D_8D, 0.2f, 0.35f).rev (0.25f, 0.5f); break;
+                    case BASS:  p.osc (2, BASICO, SIN, 0.4f).tune (2, -12).to (2, DIRECTO).mono (0.04f)
+                                 .uni (1, f.table == SIERRA ? 3 : 1, 0.15f, 0.3f).f1 (LP24, 1600, 0.2f).amp (0.002f, 0.6f, 0.7f, 0.15f)
+                                 .env (2, 0.001f, 0.25f, 0.0f, 0.1f).m (sEnv2, "f1_cut", 0.25f).comp (-18, 4, 4).noStd(); break;
+                    case ARPK:  p.f1 (LP24, 7000, 0.1f).amp (0.001f, 0.4f, 0.0f, 0.3f).arp (A_UPDOWN, R_16, 2, 0.5f)
+                                 .dly (D_8D, 0.25f, 0.4f).rev (0.3f, 0.6f); break;
+                    default:    p.uni (1, 4, 0.2f, 0.8f).f1 (LP24, 5000, 0.1f).amp (0.003f, 0.35f, 0.0f, 0.15f).poly (8)
+                                 .comp (-18, 4, 4).rev (0.2f, 0.45f); break;
+                }
             });
     }
-    // 4) hechos a mano
+
+    // hechos a mano
     add (CEXP, "ESPEJO INVERTIDO", [] (P& p) {
         p.osc (1, PIANOWT, 0.2f, 0.5f).f1 (LP24, 6000, 0.1f).amp (1.2f, 0.1f, 1.0f, 0.05f).env (2, 1.2f, 0.1f, 1.0f, 0.05f)
          .m (sEnv2, "f1_cut", 0.3f).rev (0.4f, 0.8f);
@@ -1665,45 +1681,13 @@ std::vector<FactoryPreset> buildBank()
          .arp (A_RAND, R_16, 3, 0.35f).lfo (1, L_SMOOTH, 0.2f, 0.0f, 0.0f, true).m (sLfo1, "f1_cut", 0.3f)
          .dly (D_8D, 0.45f, 0.65f).rev (0.55f, 0.9f);
     });
-    add (CEXP, "LÁSER RESPIRANDO", [] (P& p) {
-        p.osc (1, SYNC, 0.0f, 0.5f).f1 (LP24, 5000, 0.4f).amp (0.01f, 0.5f, 0.9f, 0.4f).lfo (1, L_SIN, 0.3f, 0.0f, 0.0f, true)
-         .m (sLfo1, "o1_pos", 1.0f).m (sLfo1, "f1_res", 0.2f).pha (0.3f, 0.1f, 0.6f).rev (0.3f, 0.6f);
-    });
-    add (CEXP, "CHICLE ELÁSTICO", [] (P& p) {
-        p.osc (1, FOLD, 0.2f, 0.5f).mono (0.25f, true).f1 (LP24, 3000, 0.3f).amp (0.005f, 0.3f, 0.9f, 0.2f)
-         .env (2, 0.001f, 0.4f, 0.0f, 0.2f).m (sEnv2, "o1_semi", st (12)).m (sEnv2, "o1_pos", 0.6f).dly (D_8, 0.15f, 0.3f);
-    });
     add (CEXP, "PULSO CARDÍACO", [] (P& p) {
         p.osc (1, SUB808, 0.3f, 0.6f).osc (2, GLASS, 0.5f, 0.2f).tune (2, 24).f1 (LP24, 1200, 0.2f).amp (0.001f, 0.3f, 0.0f, 0.2f)
          .arp (A_UP, R_8, 1, 0.3f, RY_DEMBOW).rev (0.3f, 0.7f).noStd();
     });
-    add (CEXP, "ENJAMBRE", [] (P& p) {
-        p.osc (1, SIERRA, 0.7f, 0.4f).uni (1, 8, 0.9f, 1.0f).f1 (BP, 1800, 0.4f).amp (0.3f, 1.0f, 1.0f, 1.0f)
-         .lfo (1, L_SH, 9.0f, 0.6f).m (sLfo1, "o1_det", 0.3f).m (sLfo1, "f1_cut", 0.15f).rev (0.4f, 0.8f);
-    });
     add (CEXP, "RELOJ DERRETIDO (ARP)", [] (P& p) {
         p.osc (1, CAJA, 0.4f, 0.5f).f1 (LP24, 7000, 0.1f).amp (0.001f, 0.6f, 0.0f, 0.5f).arp (A_DOWN, R_8T, 2, 0.5f, RY_RECTO, 0.35f)
          .lfo (1, L_SMOOTH, 0.15f, 0.0f, 0.0f, true).m (sLfo1, "o1_fine", ct (40)).fla (0.3f, 0.08f, 0.6f).rev (0.4f, 0.8f);
-    });
-    add (CEXP, "TELÉFONO DEL MÁS ALLÁ", [] (P& p) {
-        p.osc (1, VOZFEM, 0.3f, 0.5f).sample (S_RADIO, 0.25f, F1, true, true).f1 (BP, 1300, 0.45f).amp (0.01f, 0.5f, 0.9f, 0.3f)
-         .lfo (1, L_SH, 4.0f, 0.5f).m (sLfo1, "o1_pos", 0.7f).dist (CRUSH, 0.45f, 0.6f).dly (D_4T, 0.3f, 0.5f);
-    });
-    add (CEXP, "MARIMBA BAJO EL AGUA", [] (P& p) {
-        p.osc (1, MARIMBAWT, 0.1f, 0.55f).f1 (LP24, 900, 0.5f, 0.0f, 0.5f).amp (0.001f, 1.2f, 0.0f, 0.6f)
-         .lfo (1, L_SIN, 0.4f, 0.0f, 0.0f, true).m (sLfo1, "f1_cut", 0.15f).cho (0.5f, 0.3f, 0.8f).rev (0.5f, 0.85f);
-    });
-    add (CEXP, "SIRENA DE BALLENA", [] (P& p) {
-        p.osc (1, VOZAEIOU, 0.0f, 0.5f).mono (0.5f, true).f1 (LP24, 2200, 0.3f).amp (0.3f, 1.0f, 1.0f, 1.5f)
-         .lfo (1, L_SMOOTH, 0.12f, 0.0f, 0.0f, true).m (sLfo1, "o1_semi", st (5)).m (sLfo1, "o1_pos", 1.0f).rev (0.6f, 0.95f);
-    });
-    add (CEXP, "TRAPO DIGITAL", [] (P& p) {
-        p.osc (1, DIGI, 0.5f, 0.6f).f1 (HP, 400, 0.2f).amp (0.001f, 0.35f, 0.3f, 0.15f).lfo (1, L_SH, 14.0f)
-         .m (sLfo1, "o1_pos", 1.0f).dist (CRUSH, 0.6f, 0.7f).dly (D_16, 0.2f, 0.3f).noStd();
-    });
-    add (CEXP, "FLAUTA DE HUMO", [] (P& p) {
-        p.osc (1, CANAWT, 0.5f, 0.45f).sample (S_VIENTO, 0.3f, F1, true, true).f1 (LP12, 3500, 0.2f).mono (0.08f, true)
-         .amp (0.15f, 0.5f, 0.9f, 0.8f).lfo (1, L_SMOOTH, 0.3f, 0.0f, 0.0f, true).m (sLfo1, "o1_pos", 0.5f).rev (0.55f, 0.9f);
     });
     add (CEXP, "ÓRGANO DESAFINADO DE FERIA", [] (P& p) {
         p.osc (1, ORGANO, 0.4f, 0.45f).osc (2, ACORDEON, 0.3f, 0.3f).tune (2, 12, 18).f1 (LP24, 5000, 0.1f)
@@ -1743,7 +1727,7 @@ std::vector<FactoryPreset> buildBank()
             { "BURBUJAS VOCALES (ARP)",     VOZFEM,    A_RAND,   R_16,  3, RY_RECTO,   0.4f },
             { "CRISTALES DEMBOW (ARP)",     GLASS,     A_UPDOWN, R_16,  3, RY_DEMBOW,  0.35f },
             { "TRESILLO METÁLICO (ARP)",    FMMET,     A_UP,     R_16T, 2, RY_TRESILLO,0.4f },
-            { "LLUVIA DE CHIPS (ARP)",      CHIP,      A_DOWN,   R_32,  3, RY_RECTO,   0.3f },
+            { "CASCADA DE CHIPS (ARP)",      CHIP,      A_DOWN,   R_32,  3, RY_RECTO,   0.3f },
             { "ARPA ROTA (ARP)",            ARPAWT,    A_RAND,   R_16,  2, RY_CONTRA,  0.5f },
             { "MARIMBA GLITCH (ARP)",       MARIMBAWT, A_RAND,   R_16T, 2, RY_DEMBOW,  0.45f },
             { "REQUINTO EN ESPIRAL (ARP)",  REQUINTOWT,A_UPDOWN, R_32,  2, RY_RECTO,   0.5f },
@@ -1776,10 +1760,6 @@ std::vector<FactoryPreset> buildBank()
         p.osc (1, PWM, 0.4f, 0.5f).f1 (LP24, 2500, 0.4f).amp (0.005f, 0.5f, 0.9f, 0.3f).lfo (1, L_SIN, 2.0f)
          .env (2, 3.0f, 1.0f, 1.0f, 0.5f).m (sLfo1, "f1_cut", 0.3f).m (sEnv2, "l1_rate", 0.6f).rev (0.2f, 0.5f);
     });
-    add (CGLI, "CADENA ROTA", [] (P& p) {
-        p.osc (1, FOLD, 0.6f, 0.5f).mono (0.0f).f1 (HP, 300, 0.2f).amp (0.001f, 0.15f, 0.0f, 0.1f).lfo (1, L_SH, 20.0f)
-         .m (sLfo1, "o1_semi", st (7)).dist (DURO, 0.5f, 0.6f).dly (D_16, 0.3f, 0.5f).noStd();
-    });
     add (CGLI, "VINILO ATASCADO", [] (P& p) {
         p.osc (1, PIANO, 0.4f, 0.5f).sample (S_VINILO, 0.4f, DIRECTO, true, true).f1 (LP12, 3000, 0.1f).amp (0.002f, 1.5f, 0.4f, 0.4f)
          .lfoSync (1, L_SQR, S_16, false).m (sLfo1, "o1_lvl", -0.8f).dist (CRUSH, 0.2f, 0.3f);
@@ -1805,7 +1785,6 @@ std::vector<FactoryPreset> buildBank()
             { "CUATRO FANTASMA",         S_CUATRO,    0.04f, 12.0f, HP,   300,  0.2f, false },
             { "HEY GIGANTE",             S_HEY,       0.0f, -12.0f, LP24, 5000, 0.2f, false },
             { "SUSPIRO TONAL",           S_SUSPIRO,   0.0f,  12.0f, LP24, 5000, 0.3f, false },
-            { "PLATILLO AFINADO",        S_PLATILLO,  0.05f,  0.0f, COMB, 262,  0.9f, false },
             { "IMPACTO EN ESCALA",       S_IMPACTO,   0.0f,  12.0f, LP24, 4000, 0.2f, false },
             { "KALIMBA DE ACERO",        S_KALIMBA,   0.0f, -12.0f, PK_DUMMY, 0, 0.0f, false },
             { "SCRATCH MELÓDICO",        S_SCRATCH,   0.0f,   0.0f, LP24, 9000, 0.1f, false },
@@ -1829,7 +1808,7 @@ std::vector<FactoryPreset> buildBank()
         p.osc (1, VOZGRAVE, 0.3f, 0.4f).sample (S_TUBA, 0.7f).mono (0.05f).f1 (LP24, 3000, 0.25f).amp (0.005f, 0.8f, 0.5f, 0.2f)
          .lfoSync (1, L_TRI, S_8, false).m (sLfo1, "o1_pos", 1.0f).dist (CRUSH, 0.3f, 0.35f).noStd();
     });
-    add (CHIB, "MARIMBA + LLUVIA DE CRISTAL", [] (P& p) {
+    add (CHIB, "MARIMBA + CRISTAL", [] (P& p) {
         p.osc (1, GLASS, 0.4f, 0.25f).tune (1, 12).sample (S_MARIMBA, 0.75f).f1 (LP24, 9000, 0.05f).amp (0.001f, 1.6f, 0.0f, 0.8f)
          .dly (D_8D, 0.3f, 0.5f).rev (0.45f, 0.85f);
     });
@@ -1841,24 +1820,12 @@ std::vector<FactoryPreset> buildBank()
         p.osc (1, ARPAWT, 0.2f, 0.5f).sample (S_GUIRO, 0.3f, DIRECTO, false).f1 (LP24, 8000, 0.1f).amp (0.001f, 0.5f, 0.0f, 0.4f)
          .arp (A_UPDOWN, R_16, 3, 0.5f, RY_DEMBOW).dly (D_8D, 0.3f, 0.5f).rev (0.4f, 0.8f);
     });
-    add (CHIB, "STEEL + OLAS LEJANAS", [] (P& p) {
-        p.osc (1, STEEL, 0.3f, 0.45f).sample (S_OLAS, 0.3f, DIRECTO, true, true).f1 (LP24, 7000, 0.1f).amp (0.001f, 1.6f, 0.2f, 1.2f)
-         .rev (0.5f, 0.85f).dly (D_8D, 0.2f, 0.4f);
-    });
     add (CHIB, "SAXO + VINILO NOIR", [] (P& p) {
         p.osc (1, SAXOWT, 0.4f, 0.3f).sample (S_SAXO, 0.6f).sample (S_SAXO, 0.6f).mono (0.05f, true).f1 (LP12, 3500, 0.15f)
          .amp (0.02f, 1.2f, 0.4f, 0.5f).dist (CRUSH, 0.15f, 0.2f).rev (0.45f, 0.8f);
     });
-    add (CHIB, "ORQUESTA DESHECHA", [] (P& p) {
-        p.osc (1, CUERDAS, 0.5f, 0.25f).sample (S_ORQUESTA, 0.8f, F1, true, false, 0.0f, 0.1f).f1 (BP, 1600, 0.4f)
-         .amp (0.01f, 1.2f, 0.0f, 0.8f).dly (D_4, 0.3f, 0.5f).rev (0.55f, 0.9f);
-    });
     add (CHIB, "CONGAS MELÓDICAS EN ECO", [] (P& p) {
         p.off (1).sample (S_CONGA, 0.85f).f1 (LP24, 6000, 0.1f).amp (0.0005f, 0.6f, 0.0f, 0.4f).dly (D_8T, 0.35f, 0.55f).rev (0.3f, 0.6f);
-    });
-    add (CHIB, "CENCERRO PLANETARIO", [] (P& p) {
-        p.off (1).sample (S_CENCERRO, 0.85f, F1, true, false, -12.0f).f1 (LP24, 5000, 0.2f).amp (0.0005f, 1.0f, 0.0f, 0.8f)
-         .pha (0.4f, 0.1f, 0.6f).rev (0.5f, 0.85f);
     });
     add (CHIB, "LÁSER EN CASCADA", [] (P& p) {
         p.off (1).sample (S_LASER, 0.8f).f1 (LP24, 9000, 0.05f).amp (0.0005f, 0.4f, 0.0f, 0.3f).arp (A_DOWN, R_16, 2, 0.4f)
