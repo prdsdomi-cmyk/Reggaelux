@@ -1,0 +1,34 @@
+# Compila Reggaelux para Windows (VST3 de 64 bits + versión Standalone) en un servidor de GitHub.
+# Se ejecuta a mano (pestaña Actions → "Build Windows" → Run workflow) o en cada push a main.
+name: Build Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar JUCE 8.0.4 si no está en el repositorio
+        shell: bash
+        run: |
+          if [ ! -f JUCE/CMakeLists.txt ]; then
+            rm -rf JUCE
+            git clone --depth 1 --branch 8.0.4 https://github.com/juce-framework/JUCE.git JUCE
+          fi
+      - name: Configurar
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Compilar
+        run: cmake --build build --config Release --target Reggaelux_VST3 Reggaelux_Standalone --parallel
+      - name: Empaquetar
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -r "build/Reggaelux_artefacts/Release/VST3/Reggaelux.vst3" dist/
+          cp "build/Reggaelux_artefacts/Release/Standalone/Reggaelux.exe" dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Reggaelux-Windows-VST3
+          path: dist
