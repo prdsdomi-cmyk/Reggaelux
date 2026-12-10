@@ -3,3 +3,5 @@ JUCE/
 .DS_Store
 *.png
 !design/**/*.png
+Reggaelux-Windows/
+Reggaelux-Windows.zip
