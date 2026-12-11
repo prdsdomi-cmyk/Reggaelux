@@ -2,6 +2,7 @@
 #include "PluginProcessor.h"
 #include "ui/Pages.h"
 #include "ui/WtEditor.h"
+#include "ui/PresetBrowser.h"
 
 // Selector de presets que muestra "CATEGORÍA · NOMBRE".
 class PresetBox : public juce::ComboBox
@@ -55,7 +56,8 @@ private:
     ui::FxPage fxPage;
     ui::MatrixPage matrixPage;
     ui::SettingsPage settingsPage;
-    juce::Component* pages[4] {};
+    ui::PresetBrowser browser;
+    juce::Component* pages[5] {};
     ui::WtEditor wtEditor;
 
     ui::Wheel pitchWheel, modWheel;

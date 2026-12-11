@@ -5,14 +5,14 @@ using namespace ui;
 
 ReggaeluxContent::ReggaeluxContent (ReggaeluxProcessor& p)
     : proc (p), meter (p),
-      synthPage (p), fxPage (p), matrixPage (p), settingsPage (p), wtEditor (p),
+      synthPage (p), fxPage (p), matrixPage (p), settingsPage (p), browser (p), wtEditor (p),
       pitchWheel (p, true), modWheel (p, false),
       keyboard (p.keyboardState, juce::MidiKeyboardComponent::horizontalKeyboard)
 {
     setLookAndFeel (&lnf);
 
-    const char* names[] = { "SINTE", "EFECTOS", "MATRIZ", "AJUSTES" };
-    for (int i = 0; i < 4; ++i)
+    const char* names[] = { "SINTE", "EFECTOS", "MATRIZ", "AJUSTES", "PRESETS" };
+    for (int i = 0; i < 5; ++i)
     {
         auto* b = tabs.add (new juce::TextButton (names[i]));
         b->getProperties().set ("tab", true);
@@ -40,7 +40,9 @@ ReggaeluxContent::ReggaeluxContent (ReggaeluxProcessor& p)
                      (juce::Component*) &meter })
         addAndMakeVisible (c);
 
-    pages[0] = &synthPage; pages[1] = &fxPage; pages[2] = &matrixPage; pages[3] = &settingsPage;
+    pages[0] = &synthPage; pages[1] = &fxPage; pages[2] = &matrixPage; pages[3] = &settingsPage; pages[4] = &browser;
+    browser.onEdit = [this] { showPage (0); };
+    browser.onSave = [this] { savePresetDialog(); };
     for (auto* pg : pages) addChildComponent (pg);
     addChildComponent (wtEditor);
     wtEditor.onClose = [this] { closeWavetableEditor(); };
@@ -83,7 +85,7 @@ void ReggaeluxContent::closeWavetableEditor()
 void ReggaeluxContent::showPage (int index)
 {
     if (wtEditor.isVisible()) wtEditor.setVisible (false);
-    for (int i = 0; i < 4; ++i)
+    for (int i = 0; i < 5; ++i)
     {
         pages[i]->setVisible (i == index);
         tabs[i]->setToggleState (i == index, juce::dontSendNotification);
@@ -190,7 +192,7 @@ void PresetBox::paintOverChildren (juce::Graphics& g)
 
 void ReggaeluxContent::resized()
 {
-    for (int i = 0; i < tabs.size(); ++i) tabs[i]->setBounds (392 + i * 98, 12, 94, 34);
+    for (int i = 0; i < tabs.size(); ++i) tabs[i]->setBounds (368 + i * 86, 12, 82, 34);
     prev.setBounds (804, 13, 30, 32);
     presetBox.setBounds (838, 13, 300, 32);
     next.setBounds (1142, 13, 30, 32);

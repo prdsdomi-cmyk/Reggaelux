@@ -299,8 +299,8 @@ int main (int argc, char** argv)
     run (*p, buf, 12, { { 0, juce::MidiMessage::noteOn (1, 57, 1.0f) }, { 0, juce::MidiMessage::noteOn (1, 64, 1.0f) } }, pk, r, b);
     std::unique_ptr<juce::AudioProcessorEditor> ed (p->createEditor());
     auto* re = dynamic_cast<ReggaeluxEditor*> (ed.get());
-    const char* pages[] = { "sinte", "efectos", "matriz", "ajustes" };
-    for (int i = 0; i < 4; ++i)
+    const char* pages[] = { "sinte", "efectos", "matriz", "ajustes", "presets" };
+    for (int i = 0; i < 5; ++i)
     {
         re->showPage (i);
         auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.6f);

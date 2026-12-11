@@ -38,7 +38,8 @@ target_sources(Reggaelux PRIVATE
     Source/ui/Look.cpp
     Source/ui/Widgets.cpp
     Source/ui/Pages.cpp
-    Source/ui/WtEditor.cpp)
+    Source/ui/WtEditor.cpp
+    Source/ui/PresetBrowser.cpp)
 
 # el código usa textos con acentos (UTF-8): MSVC necesita /utf-8 para no romperlos
 if (MSVC)
