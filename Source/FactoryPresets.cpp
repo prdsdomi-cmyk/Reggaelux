@@ -189,6 +189,7 @@ const char* const CLAT   = "PERCUSIÓN LATINA";
 const char* const CINST  = "INSTRUMENTOS LATINOS";
 const char* const CTEX   = "TEXTURAS Y LO-FI";
 const char* const CMEXA  = "REGGAETÓN MEXA";
+const char* const CREG   = "CORRIDOS Y REGIONAL";
 const char* const CEXP   = "SONIDOS FRESCOS";
 const char* const CGLI   = "GLITCH Y MOVIMIENTO";
 const char* const CHIB   = "HÍBRIDOS DE SAMPLES";
@@ -1485,93 +1486,93 @@ std::vector<FactoryPreset> buildBank()
 
 
     // =====================================================================================
-    // REGGAETÓN MEXA — el cruce del perreo con lo regional: requinto, docerola, tuba, trompeta,
+    // CORRIDOS Y REGIONAL — el cruce del perreo con lo regional: requinto, docerola, tuba, trompeta,
     // acordeón, güiro de cumbia y el eco sonidero (timbres recreados desde cero)
     // =====================================================================================
-    add (CMEXA, "REQUINTO SIERREÑO PERREO", [] (P& p) {
+    add (CREG, "REQUINTO SIERREÑO PERREO", [] (P& p) {
         p.off (1).sample (S_REQUINTO, 0.85f).f1 (LP24, 11000, 0.05f).amp (0.001f, 2.0f, 0.0f, 0.35f).vel (0.6f)
          .dly (D_8D, 0.12f, 0.25f).rev (0.15f, 0.4f);
     });
-    add (CMEXA, "DOCEROLA TUMBADA", [] (P& p) {
+    add (CREG, "DOCEROLA TUMBADA", [] (P& p) {
         p.off (1).sample (S_DOCE, 0.85f).f1 (LP24, 10000, 0.05f).amp (0.001f, 3.0f, 0.0f, 0.5f).vel (0.6f)
          .cho (0.2f, 0.25f, 0.35f).rev (0.22f, 0.5f);
     });
-    add (CMEXA, "REQUINTO TUMBADO (ARP)", [] (P& p) {
+    add (CREG, "REQUINTO TUMBADO (ARP)", [] (P& p) {
         p.off (1).sample (S_REQUINTO, 0.85f).f1 (LP24, 10000, 0.05f).amp (0.001f, 0.9f, 0.0f, 0.25f)
          .arp (A_UPDOWN, R_16T, 2, 0.6f).dly (D_8D, 0.12f, 0.25f).rev (0.15f, 0.4f);
     });
-    add (CMEXA, "REQUINTO WAVETABLE PLUCK", [] (P& p) {
+    add (CREG, "REQUINTO WAVETABLE PLUCK", [] (P& p) {
         p.osc (1, REQUINTOWT, 0.0f, 0.55f).f1 (LP24, 9000, 0.1f).amp (0.001f, 1.0f, 0.0f, 0.3f)
          .env (2, 0.001f, 0.8f, 0.0f, 0.3f).m (sEnv2, "o1_pos", 1.0f).m (sVel, "o1_pos", -0.3f).dly (D_8D, 0.18f, 0.3f).rev (0.2f, 0.45f);
     });
-    add (CMEXA, "TOLOLOCHE DEMBOW", [] (P& p) {
+    add (CREG, "TOLOLOCHE DEMBOW", [] (P& p) {
         p.osc (1, BASICO, SIN, 0.35f).tune (1, -12).to (1, DIRECTO).sample (S_TOLOLOCHE, 0.85f).mono (0.0f)
          .f1 (LP24, 3500, 0.05f).amp (0.001f, 1.0f, 0.0f, 0.2f).comp (-18, 4, 4).noStd();
     });
-    add (CMEXA, "TUBA 808 DE BANDA", [] (P& p) {
+    add (CREG, "TUBA 808 DE BANDA", [] (P& p) {
         p.osc (1, SUB808, 0.25f, 0.45f).to (1, DIRECTO).sample (S_TUBA, 0.8f).mono (0.05f)
          .f1 (LP24, 3000, 0.1f).amp (0.005f, 0.8f, 0.6f, 0.2f).dist (SUAVE, 0.3f, 0.4f).comp (-18, 4, 4).noStd();
     });
-    add (CMEXA, "TUBA STACCATO", [] (P& p) {
+    add (CREG, "TUBA STACCATO", [] (P& p) {
         p.off (1).sample (S_TUBA, 0.9f).f1 (LP24, 4000, 0.05f).amp (0.005f, 0.25f, 0.0f, 0.08f).mono (0.0f).comp (-18, 3, 3).noStd();
     });
-    add (CMEXA, "TUBA WAVETABLE GROWL", [] (P& p) {
+    add (CREG, "TUBA WAVETABLE GROWL", [] (P& p) {
         p.osc (1, TUBAWT, 0.0f, 0.55f).osc (2, BASICO, SIN, 0.35f).tune (2, -12).to (2, DIRECTO).mono (0.06f)
          .f1 (LP24, 1800, 0.25f, 0.1f).amp (0.005f, 0.5f, 0.8f, 0.15f).env (2, 0.001f, 0.4f, 0.2f, 0.2f)
          .m (sEnv2, "o1_pos", 0.9f).m (sEnv2, "f1_cut", 0.2f).dist (SUAVE, 0.35f, 0.4f).noStd();
     });
-    add (CMEXA, "TROMPETA MARIACHI LEAD", [] (P& p) {
+    add (CREG, "TROMPETA MARIACHI LEAD", [] (P& p) {
         p.off (1).sample (S_TROMPETA, 0.85f, F1, true, true).mono (0.03f, true).f1 (LP24, 9000, 0.05f)
          .amp (0.01f, 0.5f, 1.0f, 0.2f).rev (0.25f, 0.55f).dly (D_8D, 0.1f, 0.25f);
     });
-    add (CMEXA, "TROMPETAS EN TERCERAS", [] (P& p) {
+    add (CREG, "TROMPETAS EN TERCERAS", [] (P& p) {
         p.osc (1, TROMPETAWT, 0.3f, 0.3f).tune (1, 4).sample (S_TROMPETA, 0.75f, F1, true, true).f1 (LP24, 8000, 0.05f)
          .amp (0.01f, 0.5f, 1.0f, 0.25f).lfo (1, L_SIN, 6.0f, 0.3f).m (sLfo1, "o1_fine", ct (25)).rev (0.25f, 0.55f);
     });
-    add (CMEXA, "CHARCHETA DE BANDA (ARP)", [] (P& p) {
+    add (CREG, "CHARCHETA DE BANDA (ARP)", [] (P& p) {
         p.osc (1, TROMPETAWT, 0.2f, 0.45f).uni (1, 3, 0.12f, 0.6f).f1 (LP24, 7000, 0.1f).amp (0.003f, 0.2f, 0.0f, 0.08f)
          .arp (A_ACORDE, R_8, 1, 0.45f, RY_CONTRA).comp (-18, 4, 4).rev (0.12f, 0.35f);
     });
-    add (CMEXA, "ACORDEÓN NORTEÑO", [] (P& p) {
+    add (CREG, "ACORDEÓN NORTEÑO", [] (P& p) {
         p.off (1).sample (S_ACORDEON, 0.85f, F1, true, true).f1 (LP24, 7000, 0.05f).amp (0.03f, 0.5f, 1.0f, 0.15f)
          .rev (0.15f, 0.4f);
     });
-    add (CMEXA, "ACORDEÓN PERREO", [] (P& p) {
+    add (CREG, "ACORDEÓN PERREO", [] (P& p) {
         p.osc (1, ACORDEON, 0.4f, 0.3f).sample (S_ACORDEON, 0.7f, F1, true, true).f1 (LP24, 6000, 0.1f)
          .amp (0.005f, 0.4f, 0.0f, 0.12f).dist (SUAVE, 0.2f, 0.3f).dly (D_8D, 0.15f, 0.3f).rev (0.15f, 0.4f);
     });
     // cumbia rebajada: el acordeón "lento", más grave y lavado, como cinta a menor velocidad
-    add (CMEXA, "CUMBIA REBAJADA", [] (P& p) {
+    add (CREG, "CUMBIA REBAJADA", [] (P& p) {
         p.off (1).sample (S_ACORDEON, 0.85f, F1, true, true, -3.0f).f1 (LP12, 2600, 0.1f).amp (0.08f, 0.5f, 1.0f, 0.6f)
          .cho (0.45f, 0.18f, 0.7f).rev (0.4f, 0.75f).dly (D_4, 0.2f, 0.4f);
     });
-    add (CMEXA, "GÜIRO DE CUMBIA", [] (P& p) { p.hit (S_GUIRO, 0.85f, 0.3f).rev (0.08f, 0.3f).noStd(); });
-    add (CMEXA, "GÜIRO CUMBIA (ARP)", [] (P& p) {
+    add (CREG, "GÜIRO DE CUMBIA", [] (P& p) { p.hit (S_GUIRO, 0.85f, 0.3f).rev (0.08f, 0.3f).noStd(); });
+    add (CREG, "GÜIRO CUMBIA (ARP)", [] (P& p) {
         p.hit (S_GUIRO, 0.8f, 0.2f).arp (A_UP, R_8, 1, 0.5f, RY_RECTO, 0.1f).rev (0.08f, 0.3f).noStd();
     });
     // eco sonidero: lead cuadrado con el delay largo de los bailes
-    add (CMEXA, "LEAD SONIDERO ECO", [] (P& p) {
+    add (CREG, "LEAD SONIDERO ECO", [] (P& p) {
         p.osc (1, PWM, 0.4f, 0.5f).osc (2, BASICO, SAW, 0.25f).tune (2, 12, 4).mono (0.04f, true).f1 (LP24, 4200, 0.2f)
          .amp (0.003f, 0.3f, 0.85f, 0.2f).lfo (1, L_SIN, 5.5f, 0.4f).m (sLfo1, "o1_fine", ct (15))
          .dly (D_4T, 0.4f, 0.6f).rev (0.3f, 0.6f);
     });
-    add (CMEXA, "SIRENA SONIDERA", [] (P& p) {
+    add (CREG, "SIRENA SONIDERA", [] (P& p) {
         p.off (1).sample (S_SIRENA, 0.8f, F1, true, true).f1 (LP24, 7000, 0.1f).amp (0.01f, 0.5f, 1.0f, 0.4f)
          .dly (D_4T, 0.45f, 0.6f).rev (0.3f, 0.7f).noStd();
     });
-    add (CMEXA, "808 MEXA OSCURO", [] (P& p) {
+    add (CREG, "808 MEXA OSCURO", [] (P& p) {
         p.osc (1, SUB808, 0.45f, 0.6f).mono (0.08f).f1 (LP24, 1400, 0.15f).amp (0.001f, 1.6f, 0.5f, 0.3f)
          .env (2, 0.001f, 0.3f, 0.0f, 0.2f).m (sEnv2, "f1_cut", 0.25f).dist (DURO, 0.35f, 0.45f).noStd();
     });
-    add (CMEXA, "LEAD NEÓN CDMX", [] (P& p) {
+    add (CREG, "LEAD NEÓN CDMX", [] (P& p) {
         p.osc (1, SIERRA, 0.5f, 0.45f).uni (1, 5, 0.25f, 0.8f).osc (2, GLASS, 0.3f, 0.25f).tune (2, 12).mono (0.05f, true)
          .f1 (LP24, 5200, 0.2f).amp (0.005f, 0.4f, 0.85f, 0.25f).dly (D_8D, 0.22f, 0.35f).rev (0.25f, 0.55f).pha (0.15f, 0.2f, 0.3f);
     });
-    add (CMEXA, "DOCEROLA + PAD NOCTURNO", [] (P& p) {
+    add (CREG, "DOCEROLA + PAD NOCTURNO", [] (P& p) {
         p.osc (1, CUERDAS, 0.4f, 0.25f).uni (1, 5, 0.2f, 0.9f).sample (S_DOCE, 0.75f).f1 (LP24, 6500, 0.1f)
          .amp (0.002f, 2.5f, 0.3f, 1.0f).cho (0.2f).rev (0.4f, 0.75f);
     });
-    add (CMEXA, "MARIACHI STAB", [] (P& p) {
+    add (CREG, "MARIACHI STAB", [] (P& p) {
         p.osc (1, TROMPETAWT, 0.1f, 0.4f).osc (2, TROMPETAWT, 0.2f, 0.3f).tune (2, 7).sample (S_METALES, 0.5f)
          .f1 (LP24, 9000, 0.05f).amp (0.003f, 0.5f, 0.0f, 0.15f).poly (8).comp (-18, 4, 4).rev (0.18f, 0.45f);
     });
@@ -1836,6 +1837,140 @@ std::vector<FactoryPreset> buildBank()
          .dly (D_8D, 0.25f, 0.4f).rev (0.4f, 0.8f);
     });
 
+
+    // =====================================================================================
+    // REGGAETÓN MEXA — el perreo mexicano de "mix": leads chillones de software, teclado de cumbia
+    // turra (con su cruce de turreo/RKT), bajos sucios, orquesta hits, sirenas, láseres y tags pitcheados.
+    // Sonido crudo y fiestero, hecho para sonar fuerte en bocina.
+    // =====================================================================================
+    // leads
+    add (CMEXA, "LEAD MIX CHILLÓN", [] (P& p) {
+        p.osc (1, SIERRA, 0.7f, 0.5f).uni (1, 7, 0.35f, 0.9f).osc (2, BASICO, SQR, 0.25f).tune (2, 12).mono (0.03f, true)
+         .f1 (LP24, 7500, 0.35f).amp (0.002f, 0.3f, 0.9f, 0.15f).lfo (1, L_SIN, 6.5f, 0.0f, 0.25f)
+         .m (sLfo1, "o1_fine", ct (20)).m (sLfo1, "o2_fine", ct (20)).dist (DURO, 0.3f, 0.35f).dly (D_8D, 0.18f, 0.3f).rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "LEAD ALETEO DE MIX", [] (P& p) {
+        p.osc (1, SIERRA, 0.5f, 0.55f).uni (1, 3, 0.15f, 0.6f).mono (0.06f, true).f1 (LP24, 3200, 0.55f, 0.15f, 0.5f)
+         .amp (0.002f, 0.3f, 0.85f, 0.12f).env (2, 0.001f, 0.18f, 0.2f, 0.1f).m (sEnv2, "f1_cut", 0.35f).m (sEnv2, "o1_semi", st (2))
+         .dist (DURO, 0.35f, 0.4f).dly (D_16, 0.12f, 0.25f);
+    });
+    add (CMEXA, "TECLADO CUMBIA TURRA", [] (P& p) {
+        p.osc (1, BASICO, SQR, 0.5f).osc (2, ORGANO, 0.6f, 0.3f).tune (2, 12).mono (0.02f, true).f1 (LP12, 4500, 0.15f)
+         .amp (0.003f, 0.4f, 0.85f, 0.15f).lfo (1, L_SIN, 5.8f, 0.0f, 0.3f).m (sLfo1, "o1_fine", ct (30)).m (sLfo1, "o2_fine", ct (30))
+         .dist (SUAVE, 0.3f, 0.35f).rev (0.18f, 0.45f);
+    });
+    add (CMEXA, "TECLADO TURREO OCTAVADO", [] (P& p) {
+        p.osc (1, PWM, 0.35f, 0.45f).osc (2, PWM, 0.35f, 0.35f).tune (2, 12, 6).mono (0.0f).f1 (LP24, 5200, 0.2f)
+         .amp (0.002f, 0.25f, 0.7f, 0.1f).lfo (1, L_SIN, 6.0f, 0.0f, 0.35f).m (sLfo1, "o1_fine", ct (22)).dist (DURO, 0.25f, 0.3f)
+         .dly (D_8, 0.12f, 0.2f);
+    });
+    add (CMEXA, "TROMPETA SINTÉTICA TURRA", [] (P& p) {
+        p.osc (1, BRASSWT, 0.5f, 0.55f).uni (1, 2, 0.08f, 0.4f).mono (0.04f, true).f1 (LP24, 3800, 0.2f)
+         .amp (0.01f, 0.3f, 0.9f, 0.12f).env (2, 0.02f, 0.25f, 0.4f, 0.1f).m (sEnv2, "f1_cut", 0.25f)
+         .lfo (1, L_SIN, 5.5f, 0.0f, 0.35f).m (sLfo1, "o1_fine", ct (18)).dist (SUAVE, 0.25f, 0.3f).rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "VOZ CHIPMUNK LEAD", [] (P& p) {
+        p.osc (1, VOZFEM, 0.4f, 0.55f).tune (1, 12).mono (0.05f, true).f1 (LP24, 9000, 0.1f).amp (0.005f, 0.3f, 0.9f, 0.15f)
+         .lfo (1, L_TRI, 4.0f).m (sLfo1, "o1_pos", 0.3f).lfo (2, L_SIN, 6.0f, 0.0f, 0.3f).m (sLfo2, "o1_fine", ct (25))
+         .dly (D_8D, 0.18f, 0.3f).rev (0.15f, 0.4f);
+    });
+    add (CMEXA, "FLAUTA TRIBAL GUARACHERA", [] (P& p) {
+        p.osc (1, CANAWT, 0.5f, 0.55f).noise (0.03f, 1, F1).mono (0.04f, true).f1 (LP12, 5000, 0.15f)
+         .amp (0.01f, 0.3f, 0.9f, 0.15f).lfo (1, L_SIN, 5.5f, 0.0f, 0.3f).m (sLfo1, "o1_fine", ct (20))
+         .dly (D_8D, 0.2f, 0.35f).rev (0.2f, 0.45f);
+    });
+    add (CMEXA, "CHIP PERREO", [] (P& p) {
+        p.osc (1, CHIP, 0.5f, 0.5f).mono (0.0f).f1 (LP24, 9000, 0.05f).amp (0.001f, 0.2f, 0.8f, 0.08f)
+         .lfo (1, L_SIN, 7.0f, 0.0f, 0.25f).m (sLfo1, "o1_fine", ct (25)).dly (D_16, 0.15f, 0.3f);
+    });
+    // supersaws de antro
+    add (CMEXA, "SUPERSAW DE ANTRO", [] (P& p) {
+        p.osc (1, SIERRA, 0.65f, 0.45f).uni (1, 8, 0.4f, 1.0f).osc (2, SIERRA, 0.65f, 0.3f).tune (2, 12).uni (2, 5, 0.3f, 1.0f)
+         .f1 (LP24, 8000, 0.15f).amp (0.005f, 0.5f, 0.9f, 0.3f).dist (SUAVE, 0.2f, 0.3f).rev (0.25f, 0.55f).dly (D_8D, 0.15f, 0.3f);
+    });
+    add (CMEXA, "SUPERSAW BOMBEANDO", [] (P& p) {
+        p.osc (1, SIERRA, 0.65f, 0.5f).uni (1, 8, 0.4f, 1.0f).f1 (LP24, 7000, 0.15f).amp (0.005f, 0.5f, 0.9f, 0.3f)
+         .lfoSync (1, L_UP, S_4, false).m (sLfo1, "o1_lvl", 0.9f).rev (0.25f, 0.55f);
+    });
+    add (CMEXA, "ARP SUPERSAW DE MIX (ARP)", [] (P& p) {
+        p.osc (1, SIERRA, 0.6f, 0.5f).uni (1, 6, 0.3f, 0.9f).f1 (LP24, 6500, 0.25f).amp (0.001f, 0.18f, 0.0f, 0.1f)
+         .arp (A_UPDOWN, R_16, 2, 0.5f, RY_DEMBOW).dly (D_8D, 0.2f, 0.35f).rev (0.2f, 0.45f);
+    });
+    // plucks, keys y stabs
+    add (CMEXA, "PLUCK CUADRADO DE MIX", [] (P& p) {
+        p.osc (1, BASICO, SQR, 0.5f).osc (2, BASICO, SAW, 0.3f).tune (2, 12, 8).f1 (LP24, 2500, 0.35f)
+         .amp (0.001f, 0.28f, 0.0f, 0.12f).env (2, 0.001f, 0.2f, 0.0f, 0.1f).m (sEnv2, "f1_cut", 0.35f).dly (D_8D, 0.2f, 0.35f);
+    });
+    add (CMEXA, "PIANO BRILLANTE DE MIX", [] (P& p) {
+        p.osc (1, PIANOWT, 0.7f, 0.5f).sample (S_PIANO, 0.5f).f1 (LP24, 11000, 0.05f).amp (0.001f, 1.8f, 0.2f, 0.4f)
+         .vel (0.5f).cho (0.25f).eq (0, 0, 4).rev (0.2f, 0.45f);
+    });
+    add (CMEXA, "CAMPANITA FM DE MIX", [] (P& p) {
+        p.osc (1, FMMET, 0.25f, 0.5f).osc (2, GLASS, 0.5f, 0.25f).tune (2, 12).f1 (LP24, 10000, 0.05f)
+         .amp (0.001f, 0.9f, 0.0f, 0.4f).dly (D_8D, 0.25f, 0.4f).rev (0.2f, 0.5f);
+    });
+    add (CMEXA, "BRASS BARATO DE MIX", [] (P& p) {
+        p.osc (1, SIERRA, 0.4f, 0.45f).uni (1, 3, 0.12f, 0.6f).osc (2, BRASSWT, 0.4f, 0.35f).f1 (LP24, 2200, 0.2f)
+         .amp (0.005f, 0.3f, 0.0f, 0.12f).env (2, 0.01f, 0.2f, 0.0f, 0.1f).m (sEnv2, "f1_cut", 0.3f).poly (8).comp (-18, 4, 4)
+         .rev (0.15f, 0.35f);
+    });
+    add (CMEXA, "ORQUESTA HIT DE MIX", [] (P& p) {
+        p.off (1).sample (S_ORQUESTA, 0.9f).f1 (LP24, 12000, 0.05f).amp (0.0005f, 0.6f, 0.0f, 0.3f)
+         .dist (SUAVE, 0.2f, 0.25f).dly (D_8D, 0.15f, 0.25f).rev (0.15f, 0.4f).noStd();
+    });
+    add (CMEXA, "CORO AAH DE MIX", [] (P& p) {
+        p.off (1).sample (S_CORO_AH, 1.0f).f1 (LP24, 9000, 0.05f).amp (0.002f, 0.6f, 1.0f, 0.2f).poly (8).comp (-24, 4, 8)
+         .rev (0.2f, 0.5f).noStd();
+    });
+    add (CMEXA, "TAG DE VOZ PITCHEADA", [] (P& p) {
+        p.off (1).sample (S_HOOK, 0.85f, F1, true, false, 7.0f).f1 (LP24, 12000, 0.05f).amp (0.001f, 0.6f, 0.0f, 0.3f)
+         .dly (D_8D, 0.3f, 0.45f).rev (0.2f, 0.45f).noStd();
+    });
+    // bajos
+    add (CMEXA, "BAJO PERREO MEXA SUCIO", [] (P& p) {
+        p.osc (1, SUB808, 0.5f, 0.6f).osc (2, SIERRA, 0.4f, 0.2f).uni (2, 3, 0.2f, 0.3f).mono (0.05f).f1 (LP24, 1400, 0.25f)
+         .amp (0.001f, 0.9f, 0.6f, 0.2f).env (2, 0.001f, 0.12f, 0.0f, 0.1f).m (sEnv2, "o1_semi", st (12))
+         .dist (DURO, 0.55f, 0.55f).comp (-18, 4, 5).noStd();
+    });
+    add (CMEXA, "808 TURREO", [] (P& p) {
+        p.osc (1, SUB808, 0.2f, 0.75f).mono (0.08f).f1 (LP24, 2200, 0.1f).amp (0.001f, 1.2f, 0.5f, 0.25f)
+         .env (2, 0.001f, 0.06f, 0.0f, 0.05f).m (sEnv2, "o1_semi", st (14)).dist (SUAVE, 0.35f, 0.4f).noStd();
+    });
+    add (CMEXA, "BAJO CUADRADO FIESTERO", [] (P& p) {
+        p.osc (1, BASICO, SQR, 0.5f).osc (2, BASICO, SIN, 0.45f).tune (2, -12).to (2, DIRECTO).mono (0.03f)
+         .f1 (LP24, 1100, 0.3f).amp (0.001f, 0.4f, 0.6f, 0.1f).env (2, 0.001f, 0.15f, 0.0f, 0.1f).m (sEnv2, "f1_cut", 0.3f)
+         .comp (-18, 4, 4).noStd();
+    });
+    add (CMEXA, "REESE MEXA", [] (P& p) {
+        p.osc (1, SIERRA, 0.5f, 0.5f).uni (1, 4, 0.3f, 0.5f).osc (2, BASICO, SIN, 0.4f).tune (2, -12).to (2, DIRECTO).mono (0.05f)
+         .f1 (LP24, 900, 0.3f).amp (0.003f, 0.6f, 0.8f, 0.15f).lfo (1, L_SIN, 0.3f, 0.0f, 0.0f, true).m (sLfo1, "f1_cut", 0.12f)
+         .dist (DURO, 0.4f, 0.45f).noStd();
+    });
+    // efectos de DJ de mix
+    add (CMEXA, "SIRENA FIESTERA", [] (P& p) {
+        p.osc (1, BASICO, SQR, 0.45f).mono (0.0f).f1 (LP24, 5000, 0.1f).amp (0.01f, 0.5f, 1.0f, 0.3f)
+         .lfo (1, L_TRI, 1.6f, 0.0f, 0.0f, true).m (sLfo1, "o1_semi", st (7)).dist (SUAVE, 0.3f, 0.3f).dly (D_4T, 0.25f, 0.45f).noStd();
+    });
+    add (CMEXA, "LÁSER WIU WIU", [] (P& p) {
+        p.osc (1, SIERRA, 0.5f, 0.5f).mono (0.0f).f1 (LP24, 8000, 0.2f).amp (0.001f, 0.3f, 0.0f, 0.15f)
+         .env (2, 0.001f, 0.25f, 0.0f, 0.15f).m (sEnv2, "o1_semi", st (24)).dly (D_8D, 0.3f, 0.45f).noStd();
+    });
+    add (CMEXA, "BOCINA DE SONIDO", [] (P& p) {
+        p.off (1).sample (S_BOCINA, 0.85f).f1 (LP24, 12000, 0.05f).amp (0.001f, 0.6f, 0.0f, 0.4f)
+         .dly (D_8D, 0.3f, 0.5f).rev (0.2f, 0.5f).noStd();
+    });
+    add (CMEXA, "SILBATO DE PERREO MEXA", [] (P& p) {
+        p.off (1).sample (S_SILBATO, 0.8f, F1, true, false, 5.0f).f1 (LP24, 12000, 0.05f).amp (0.001f, 0.5f, 0.0f, 0.3f)
+         .dly (D_8D, 0.25f, 0.4f).noStd();
+    });
+    add (CMEXA, "TIMBAL ROLL DE MIX (ARP)", [] (P& p) {
+        p.hit (S_TIMBAL_ALTO, 0.85f, 0.25f).arp (A_DOWN, R_16T, 1, 0.5f).rev (0.15f, 0.35f).noStd();
+    });
+    add (CMEXA, "SUBIDA DE MIX", [] (P& p) {
+        p.osc (1, SIERRA, 0.6f, 0.45f).uni (1, 6, 0.35f, 1.0f).mono (0.0f).f1 (HP, 200, 0.3f).amp (0.05f, 0.5f, 1.0f, 0.4f)
+         .env (2, 4.0f, 0.1f, 1.0f, 0.3f).m (sEnv2, "o1_semi", st (12)).m (sEnv2, "f1_cut", 0.4f).rev (0.3f, 0.6f).noStd();
+    });
+
     return v;
 }
 } // namespace
@@ -1992,7 +2127,7 @@ const std::vector<FactoryPreset>& factoryPresets()
         l.insert (l.end(), bank.begin(), bank.end());
         // los presets se agrupan por categoría (orden estable dentro de cada una)
         juce::StringArray cats { "INIT" };
-        for (auto* c : { CICON, CMEXA, C808, CPLK, CMAL, CLEAD, CFLA, CBRS, CSTR, CKEY, CGTR, CPAD, CVOX, CCHOP, CINST, CARP, CFX, CPERC, CLAT, CTEX, CEXP, CGLI, CHIB })
+        for (auto* c : { CICON, CMEXA, C808, CPLK, CMAL, CLEAD, CFLA, CBRS, CSTR, CKEY, CGTR, CPAD, CVOX, CCHOP, CINST, CREG, CARP, CFX, CPERC, CLAT, CTEX, CEXP, CGLI, CHIB })
             cats.add (U (c));
         for (auto& p : l) cats.addIfNotAlreadyThere (U (p.category));
         std::stable_sort (l.begin(), l.end(), [cats] (const FactoryPreset& a, const FactoryPreset& b)
