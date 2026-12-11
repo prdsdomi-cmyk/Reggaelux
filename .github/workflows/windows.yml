@@ -28,6 +28,14 @@ jobs:
           mkdir -p dist
           cp -r "build/Reggaelux_artefacts/Release/VST3/Reggaelux.vst3" dist/
           cp "build/Reggaelux_artefacts/Release/Standalone/Reggaelux.exe" dist/
+          cp packaging/windows/INSTALAR.bat packaging/windows/LEEME.txt dist/
+      - name: Comprobar que no depende de Visual C++ Redistributable
+        shell: bash
+        run: |
+          DUMPBIN=$(find "/c/Program Files/Microsoft Visual Studio" -name dumpbin.exe -path "*Hostx64/x64*" | head -1)
+          deps=$("$DUMPBIN" -dependents "dist/Reggaelux.vst3/Contents/x86_64-win/Reggaelux.vst3")
+          echo "$deps"
+          if echo "$deps" | grep -iE "vcruntime|msvcp"; then echo "::error::depende del runtime de Visual C++"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: Reggaelux-Windows-VST3

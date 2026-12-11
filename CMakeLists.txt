@@ -6,6 +6,9 @@ project(Reggaelux VERSION 1.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Windows: runtime de C++ estático, así el plugin abre en cualquier PC sin instalar "Visual C++ Redistributable"
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 add_subdirectory(JUCE)
 
 # en Mac se instala solo; en Windows copiar a Program Files requiere admin, así que el .vst3 queda en build/

@@ -1,0 +1,27 @@
+﻿REGGAELUX para Windows (64 bits)
+================================
+
+INSTALAR
+1. Descomprime el ZIP completo (clic derecho > Extraer todo). No lo abras desde dentro del ZIP.
+2. Doble clic en INSTALAR.bat y acepta el permiso de administrador.
+   (Si Windows muestra "Windows protegió su PC": Más información > Ejecutar de todas formas.)
+   Esto copia Reggaelux.vst3 a  C:\Program Files\Common Files\VST3
+
+   Instalación manual: copia la carpeta Reggaelux.vst3 entera a
+   C:\Program Files\Common Files\VST3
+
+FL STUDIO
+1. Options > Manage plugins.
+2. Revisa que en "Plugin search paths" esté  C:\Program Files\Common Files\VST3
+3. Pulsa "Find installed plugins" (o "Find more plugins") y espera a que termine.
+4. Marca la estrella junto a Reggaelux para que aparezca en el navegador.
+5. Agrégalo como generador (Channel rack > + > Reggaelux).
+
+PRESETS
+- Navegador propio: arriba en el plugin, con las flechas < > o el menú de presets (450, por categoría).
+- Desde FL: el menú de presets de la ventana del plugin (flechas o lista) también los muestra.
+
+SIN DAW
+- Reggaelux.exe abre el sinte solo (versión Standalone), útil para probar audio y MIDI.
+
+Requiere Windows 10/11 de 64 bits. No hace falta instalar nada más.

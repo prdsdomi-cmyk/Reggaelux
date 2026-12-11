@@ -317,6 +317,23 @@ juce::StringArray ReggaeluxProcessor::getPresetNames() const
 
 int ReggaeluxProcessor::numFactoryPresets() const { return (int) rx::factoryPresets().size(); }
 
+int ReggaeluxProcessor::getNumPrograms()    { return numFactoryPresets(); }
+int ReggaeluxProcessor::getCurrentProgram() { return juce::isPositiveAndBelow (currentPreset, numFactoryPresets()) ? currentPreset : 0; }
+
+void ReggaeluxProcessor::setCurrentProgram (int index)
+{
+    // el host puede re-enviar el programa actual al cargar un proyecto: no pisar el sonido guardado
+    if (juce::isPositiveAndBelow (index, numFactoryPresets()) && index != currentPreset)
+        loadPreset (index);
+}
+
+const juce::String ReggaeluxProcessor::getProgramName (int index)
+{
+    if (! juce::isPositiveAndBelow (index, numFactoryPresets())) return {};
+    const auto& p = rx::factoryPresets()[(size_t) index];
+    return U (p.category) + " - " + U (p.name);
+}
+
 juce::String ReggaeluxProcessor::presetCategory (int index) const
 {
     const auto& f = rx::factoryPresets();
